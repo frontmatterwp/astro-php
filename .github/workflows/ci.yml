@@ -46,6 +46,7 @@ jobs:
       - run: sha256sum --check generated.sha256
       - run: bash tests/run-spec.sh
       - run: bash verify.sh
+      - run: bash tests/verify-licenses.sh
   security:
     runs-on: ubuntu-24.04
     steps:

@@ -30,11 +30,13 @@ define('WP_INSTALLING',true);require __DIR__.'/wp-load.php';require_once ABSPATH
 PHP
 php -d memory_limit=128M "$WP/setup-fixture.php"
 cp tests/wp-benchmark.php "$WP/astro-benchmark.php"
-SOCKET="/tmp/astrophp-fpm-$$.sock"
+# Separate fixture pools; library never changes host memory_limit.
+for LIMIT in 128M 256M; do
+SOCKET="/tmp/astrophp-fpm-$-$LIMIT.sock"
 cat > "$F/fpm.conf" <<EOF
 [global]
 pid=$F/fpm.pid
-error_log=$ROOT/audit/fpm-error.log
+error_log=$ROOT/audit/fpm-error-$LIMIT.log
 daemonize=no
 [www]
 listen=$SOCKET
@@ -44,12 +46,17 @@ pm.max_children=4
 pm.max_requests=200
 catch_workers_output=yes
 clear_env=yes
-php_admin_value[memory_limit]=128M
+php_admin_value[memory_limit]=$LIMIT
 php_admin_value[max_execution_time]=30
 php_admin_value[sendmail_path]=/bin/true
 EOF
-"$F/php-fpm" -n -y "$F/fpm.conf" -F > audit/fpm-stdout.log 2>&1 & FPM_PID=$!
+"$F/php-fpm" -n -y "$F/fpm.conf" -F > "audit/fpm-stdout-$LIMIT.log" 2>&1 & FPM_PID=$!
 trap 'kill "$FPM_PID" 2>/dev/null || true; rm -f "$SOCKET"' EXIT
 for _ in $(seq 1 30);do [[ -S "$SOCKET" ]] && break; sleep 1;done
-[[ -S "$SOCKET" ]] || { cat audit/fpm-stdout.log; exit 1; }
-python3 tests/fpm-benchmark.py "$SOCKET" "$WP/astro-benchmark.php" audit/fpm-benchmark.json
+[[ -S "$SOCKET" ]] || { cat "audit/fpm-stdout-$LIMIT.log"; exit 1; }
+python3 tests/fpm-benchmark.py "$SOCKET" "$WP/astro-benchmark.php" "audit/fpm-benchmark-$LIMIT.json" "$LIMIT"
+kill "$FPM_PID" 2>/dev/null || true
+wait "$FPM_PID" 2>/dev/null || true
+rm -f "$SOCKET"
+trap - EXIT
+done
