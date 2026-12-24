@@ -53,6 +53,11 @@ jobs:
           php-version: '8.4'
           tools: composer:2.9.3
           coverage: none
+      - name: Isolate Composer from runner OAuth configuration
+        run: |
+          mkdir -p "$RUNNER_TEMP/astrophp-composer"
+          echo "COMPOSER_HOME=$RUNNER_TEMP/astrophp-composer" >> "$GITHUB_ENV"
+          echo 'COMPOSER_AUTH={}' >> "$GITHUB_ENV"
       - run: composer --working-dir=audit-tools install --no-plugins --no-scripts --prefer-dist --no-interaction
       - run: mkdir -p audit && python3 tests/seed-corpus.py audit/fuzz-corpus
       - run: php -d memory_limit=2G audit-tools/vendor/bin/php-fuzzer fuzz --max-runs 50000 --timeout 10 tests/fuzz-target.php audit/fuzz-corpus | tee audit/coverage-fuzz.log
@@ -75,18 +80,3 @@ jobs:
           echo "Pinned: $pinned; upstream HEAD: $latest"
           curl -fsSL https://api.github.com/repos/withastro/compiler-rs/releases/latest || true
           if [ "$pinned" != "$latest" ]; then echo "::warning::Astro upstream changed; review and rerun validation before updating pin."; fi
-  wordpress-fpm:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: shivammathur/setup-php@db91e1a0e48e84637d325a7ee4d2677e146ceec4
-        with:
-          php-version: '8.4'
-          extensions: pdo_sqlite, sqlite3
-      - run: bash tests/run-wp-fpm.sh
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: wordpress-fpm-benchmark
-          path: audit/fpm-*

@@ -41,6 +41,7 @@ jobs:
       - uses: shivammathur/setup-php@db91e1a0e48e84637d325a7ee4d2677e146ceec4
         with:
           php-version: '8.4'
+          extensions: mbstring
       - run: bash build.sh
       - run: sha256sum --check generated.sha256
       - run: bash tests/run-spec.sh
@@ -54,6 +55,11 @@ jobs:
           php-version: '8.4'
           tools: composer:2.9.3
           coverage: xdebug
+      - name: Isolate Composer from runner OAuth configuration
+        run: |
+          mkdir -p "$RUNNER_TEMP/astrophp-composer"
+          echo "COMPOSER_HOME=$RUNNER_TEMP/astrophp-composer" >> "$GITHUB_ENV"
+          echo 'COMPOSER_AUTH={}' >> "$GITHUB_ENV"
       - run: composer --working-dir=audit-tools install --no-plugins --no-scripts --prefer-dist --no-interaction
       - run: composer --working-dir=audit-tools audit
       - run: php audit-tools/vendor/bin/phpstan analyse -c phpstan.neon --no-progress
@@ -67,3 +73,18 @@ jobs:
           tar -xzf tooling/cargo-audit/audit.tgz -C tooling/cargo-audit
           tooling/cargo-audit/cargo-audit-x86_64-unknown-linux-gnu-v0.23.0/cargo-audit audit --file wrapper/Cargo.lock
       - run: mkdir -p audit && XDEBUG_MODE=coverage php -d memory_limit=512M audit-tools/vendor/bin/infection --configuration=infection.json5 --threads=2 --no-progress
+  wordpress-fpm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: shivammathur/setup-php@db91e1a0e48e84637d325a7ee4d2677e146ceec4
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3
+      - run: bash tests/run-wp-fpm.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: wordpress-fpm-benchmark
+          path: audit/fpm-*

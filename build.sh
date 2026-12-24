@@ -11,7 +11,7 @@ OXC_SHA=fda989c19c36a48628b480759c49b62e2a59892c
 SHAPER_SHA=a47a3abdba42273c1bb577a1f03c98d2460c1e10
 RUST=1.100.1
 PHP_BIN="${PHP_BIN:-php}"
-"$PHP_BIN" -n -r 'exit(PHP_VERSION_ID >= 80300 && PHP_INT_SIZE === 8 ? 0 : 1);' || { echo "Build requires 64-bit PHP >= 8.3" >&2; exit 1; }
+"$PHP_BIN" -r 'exit(PHP_VERSION_ID >= 80300 && PHP_INT_SIZE === 8 && extension_loaded("mbstring") ? 0 : 1);' || { echo "Build requires 64-bit PHP >= 8.3 with mbstring (build-time only)" >&2; exit 1; }
 checkout() {
     local url="$1" sha="$2" dir="$3"
     if [[ ! -d "$dir/.git" ]]; then
@@ -57,7 +57,7 @@ tar -xzf "$TARBALL" -C "$BUILD/binaryen" --strip-components=1
 
 # wasm2php: checked byte-string memory; leave optional inlining off.
 unset W2P_INLINE W2P_INLINE_CALLS W2P_INLINE_MAX W2P_INLINE_DEPTH
-"$PHP_BIN" -n -d memory_limit=1G "$BUILD/shaper/tools/wasm2php.php" "$BUILD/astro_parser_poc.wasm" "$BUILD/generated.php" "AstroPHP\\Internal\\Generated" --checked
+"$PHP_BIN" -d memory_limit=1G "$BUILD/shaper/tools/wasm2php.php" "$BUILD/astro_parser_poc.wasm" "$BUILD/generated.php" "AstroPHP\\Internal\\Generated" --checked
 grep -F 'if ($old + $n > 64)' "$BUILD/generated.php" >/dev/null
 # Deterministic build-only splitting; function bodies are unchanged.
 mkdir -p "$ROOT/generated"

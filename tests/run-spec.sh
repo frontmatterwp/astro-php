@@ -15,7 +15,7 @@ for type in float int;do
    letter=f; [[ "$type" != int ]] || letter=i
    name="$letter$width"
    tooling/wabt/node_modules/wabt/bin/wat2wasm "tooling/spec-results/$name.wat" -o "tooling/spec-results/$name.wasm"
-   php -n -d memory_limit=1G .build/shaper/tools/wasm2php.php "tooling/spec-results/$name.wasm" "tooling/spec-results/$name.php" "Spec${type^}" --checked
+   php -d memory_limit=1G .build/shaper/tools/wasm2php.php "tooling/spec-results/$name.wasm" "tooling/spec-results/$name.php" "Spec${type^}" --checked
    php -n "tests/spec-$type.php" "tooling/spec-results/$name.php" "tooling/spec-results/$name.json" "$width" > "audit/spec-$name.json"
  done
 done
@@ -25,5 +25,5 @@ for p in sorted(pathlib.Path('audit').glob('spec-*.json')):
  r=json.load(p.open());print(p,r['pass'],r['total']);assert r['pass']==r['total'] and not r['failures']
 PY
 tooling/wabt/node_modules/wabt/bin/wat2wasm tests/indirect.wat -o tooling/spec-results/indirect.wasm
-php -n -d memory_limit=1G .build/shaper/tools/wasm2php.php tooling/spec-results/indirect.wasm tooling/spec-results/indirect.php SpecIndirect --checked
+php -d memory_limit=1G .build/shaper/tools/wasm2php.php tooling/spec-results/indirect.wasm tooling/spec-results/indirect.php SpecIndirect --checked
 php -n tests/indirect-test.php tooling/spec-results/indirect.php
