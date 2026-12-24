@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 ROOT=$PWD
+command -v cgi-fcgi >/dev/null || { echo "Install libfcgi-bin (benchmark tool only)" >&2; exit 1; }
 mkdir -p tooling/fpm tooling/wp-fixture audit
 F="$ROOT/tooling/fpm";W="$ROOT/tooling/wp-fixture"
 curl -fsSL https://dl.static-php.dev/static-php-cli/common/php-8.4.16-fpm-linux-x86_64.tar.gz -o "$F/php-fpm.tar.gz"
@@ -42,7 +43,7 @@ pm=static
 pm.max_children=4
 pm.max_requests=200
 catch_workers_output=yes
-clear_env=no
+clear_env=yes
 php_admin_value[memory_limit]=128M
 php_admin_value[max_execution_time]=30
 php_admin_value[sendmail_path]=/bin/true

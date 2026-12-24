@@ -82,6 +82,11 @@ jobs:
         with:
           php-version: '8.4'
           extensions: pdo_sqlite, sqlite3
+      - name: Install FastCGI benchmark client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libfcgi-bin
+          dpkg-query -W libfcgi-bin
       - run: bash tests/run-wp-fpm.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
