@@ -1,0 +1,3 @@
+RuntimeException: wasm trap: unreachable
+linear after=0 peak=58339328
+683 recovered

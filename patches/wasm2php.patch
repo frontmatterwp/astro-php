@@ -1,0 +1,21 @@
+--- a/tools/wasm2php.php
++++ b/tools/wasm2php.php
+@@ -276,7 +276,7 @@
+ 			'I64RotR' => '__rotl64(%a, 64 - (%b & 63))', 'I64RemS' => '__rems64(%a, %b)', 'I64RemU' => '__remu64(%a, %b)',
+ 			'I64LtS' => '(int)(%a < %b)', 'I64LeS' => '(int)(%a <= %b)', 'I64GeS' => '(int)(%a >= %b)',
+ 			'F32Min' => '__fmin(%a, %b)', 'F64Min' => '__fmin(%a, %b)', 'F32Max' => '__fmax(%a, %b)', 'F64Max' => '__fmax(%a, %b)',
+-			'F32Copysign' => '__copysign(%a, %b)', 'F64Copysign' => '__copysign(%a, %b)',
++			'F32CopySign' => '__copysign(%a, %b)', 'F64CopySign' => '__copysign(%a, %b)',
+ 			'F32Add' => '__f32(%a + %b)', 'F32Sub' => '__f32(%a - %b)', 'F32Mul' => '__f32(%a * %b)', 'F32Div' => '__f32(__fdiv(%a, %b))',
+ 			'F64Add' => '%a + %b', 'F64Sub' => '%a - %b', 'F64Mul' => '%a * %b', 'F64Div' => '__fdiv(%a, %b)',
+ 			'F32Eq' => '(int)(%a == %b)', 'F32Ne' => '(int)(%a != %b)', 'F32Lt' => '(int)(%a < %b)', 'F32Gt' => '(int)(%a > %b)', 'F32Le' => '(int)(%a <= %b)', 'F32Ge' => '(int)(%a >= %b)',
+@@ -336,6 +336,9 @@
+ $rt = file_get_contents(__DIR__ . '/wasm2php-runtime.php.inc');
+ if (Gen::$words) $rt = substr($rt, 0, strpos($rt, 'function __st16(')) . file_get_contents(__DIR__ . '/wasm2php-runtime-words.php.inc');
+ else $rt .= "function __mem_read(int \$p, int \$n): string { global \$__hbM; return substr(\$__hbM, \$p, \$n); }\nfunction __mem_write(int \$p, string \$s): void { global \$__hbM; \$__hbM = substr_replace(\$__hbM, \$s, \$p, strlen(\$s)); }\n";
++// Honour the module's declared maximum for memory.grow in both runtime representations.
++$maxPages = $mod->mems[0]->type->limits->max ?? 65536;
++$rt = str_replace('if ($old + $n > 65536)', 'if ($old + $n > ' . $maxPages . ')', $rt);
+ $src[] = $rt;
+ // functions inlined at their calls: no calls (so no recursion), no memory growth, at most W2P_INLINE_MAX instructions
+ // in all

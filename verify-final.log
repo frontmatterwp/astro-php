@@ -1,0 +1,59 @@
+   Compiling astro_parser_poc v0.1.0 (./wrapper)
+warning: variant `Information` is never constructed
+  --> src/diagnostic.rs:12:5
+   |
+ 9 | pub enum DiagnosticSeverity {
+   |          ------------------ variant in this enum
+...
+12 |     Information,
+   |     ^^^^^^^^^^^
+   |
+   = note: `DiagnosticSeverity` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `astro_parser_poc` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 11.58s
+Input size, UTF-8, growth cap, OOB trap, cleanup and recovery passed.
+wasm trap: unreachable
+Recovered after resource exhaustion; peak allocated bytes=58339328
+{
+  "total": 529,
+  "referenceNativeMatches": 529,
+  "groups": {
+    "compiler-fixtures": 504,
+    "official-parser-inline": 11,
+    "oxc-parser-inline": 8,
+    "supplemental": 6
+  },
+  "versions": {
+    "8.4.16": {
+      "ast": 529,
+      "diagnostics": 529,
+      "full": 529,
+      "errorCases": 11,
+      "parseFailures": 0,
+      "groups": {
+        "compiler-fixtures": {
+          "total": 504,
+          "pass": 504
+        },
+        "official-parser-inline": {
+          "total": 11,
+          "pass": 11
+        },
+        "oxc-parser-inline": {
+          "total": 8,
+          "pass": 8
+        },
+        "supplemental": {
+          "total": 6,
+          "pass": 6
+        }
+      },
+      "minMs": 0.973999,
+      "medianMs": 2.768248,
+      "maxMs": 319.146582
+    }
+  },
+  "failures": []
+}
