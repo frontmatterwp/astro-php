@@ -1,0 +1,102 @@
+[
+  {
+    "memory_limit": "128M",
+    "wp": false,
+    "large": false,
+    "requests": 20,
+    "successful": 20,
+    "resource_rejections": 0,
+    "rejection_reasons": [],
+    "pre_parser_allocated": 50331648,
+    "worker_pids": 4,
+    "first_ms": {
+      "median": 556.035285,
+      "p95": 638.423171,
+      "p99": 640.87025
+    },
+    "warm_ms": {
+      "median": 11.626265,
+      "p95": 12.301749,
+      "p99": 13.504025
+    },
+    "peak_allocated": 54525952,
+    "peak_used": 51326952,
+    "rss_kib": 77308
+  },
+  {
+    "memory_limit": "128M",
+    "wp": false,
+    "large": true,
+    "requests": 20,
+    "successful": 20,
+    "resource_rejections": 0,
+    "rejection_reasons": [],
+    "pre_parser_allocated": 54525952,
+    "worker_pids": 4,
+    "first_ms": {
+      "median": 898.033237,
+      "p95": 1179.454163,
+      "p99": 1180.053538
+    },
+    "warm_ms": {
+      "median": 357.662961,
+      "p95": 436.157309,
+      "p99": 453.831385
+    },
+    "peak_allocated": 54525952,
+    "peak_used": 52880400,
+    "rss_kib": 79864
+  },
+  {
+    "memory_limit": "128M",
+    "wp": true,
+    "large": false,
+    "requests": 20,
+    "successful": 12,
+    "resource_rejections": 8,
+    "rejection_reasons": [
+      "Insufficient host PHP memory headroom"
+    ],
+    "pre_parser_allocated": 78118912,
+    "worker_pids": 4,
+    "first_ms": {
+      "median": 574.380951,
+      "p95": 580.673618,
+      "p99": 580.673618
+    },
+    "warm_ms": {
+      "median": 11.77094,
+      "p95": 13.334492,
+      "p99": 19.427245
+    },
+    "peak_allocated": 96993280,
+    "peak_used": 93543192,
+    "rss_kib": 118852
+  },
+  {
+    "memory_limit": "128M",
+    "wp": true,
+    "large": true,
+    "requests": 20,
+    "successful": 8,
+    "resource_rejections": 12,
+    "rejection_reasons": [
+      "Insufficient host PHP memory headroom"
+    ],
+    "pre_parser_allocated": 78118912,
+    "worker_pids": 4,
+    "first_ms": {
+      "median": 963.530317,
+      "p95": 976.360074,
+      "p99": 976.360074
+    },
+    "warm_ms": {
+      "median": 362.186856,
+      "p95": 410.907412,
+      "p99": 477.437566
+    },
+    "peak_allocated": 96993280,
+    "peak_used": 95080384,
+    "rss_kib": 120548
+  }
+]

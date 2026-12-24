@@ -65,4 +65,4 @@ AstroPHP is intentionally not a WordPress plugin and should not parse on routine
 
 ## Performance experiment
 
-See [PERFORMANCE.md](PERFORMANCE.md) for the private performance candidate. The earlier WordPress/FPM results above describe rc1, not this branch.
+See [PERFORMANCE.md](PERFORMANCE.md) for the private performance candidate. The earlier WordPress/FPM results above describe rc1, not this branch. In the final same-runner FPM comparison the candidate passed 40/40 WordPress requests at 128 MiB (rc1 20/40), with a 58.5 MiB peak rather than 92.5 MiB. See the report for latency, optional OPcache and security evidence.

@@ -62,4 +62,26 @@ Real WordPress/FPM, four workers, OPcache off, 20 requests per case and five war
 
 Optional OPcache: candidate large warm 100.83 ms (8 MiB PHP allocation plus ~14.5 MiB occupied OPcache memory), versus 111.40 ms without it. Tracing JIT warm 89.78 ms but cold 313.71 ms and greater shared/process memory; not a default recommendation. With file cache, large cold 116.19 ms and small cold 14.11 ms (medians of three runs including first population). All results retained identical output hashes.
 
-The first coverage-guided hosted job's success label was misleading: an instrumented autoloader recursively tried to resolve PHP-Fuzzer's own coverage context before initialization, and the pipeline failed to propagate its exit code. Fixed dev-only harness by resolving the context first and enforcing pipefail, non-empty logs and no crash reports. Actual local 100-mutation smoke passed with coverage features increasing. Re-run of the 1,501-mutation gate is required; do not interpret the first green label as evidence.
+The first coverage-guided hosted job's success label was misleading: an instrumented autoloader recursively tried to resolve PHP-Fuzzer's own coverage context before initialization, and the pipeline failed to propagate its exit code. Fixed dev-only harness by resolving the context first and enforcing pipefail, non-empty logs and no crash reports. Actual local 100-mutation smoke passed with coverage features increasing. The corrected local and hosted 1,501-mutation runs both succeeded without reported crashes; do not interpret the first green label as evidence.
+
+
+## Final same-runner WordPress comparison
+
+Runtime and tests verified at commit `5df428ba80f106c94dc414b8a30589883277be70`: [all seven parser-validation jobs](https://github.com/0penWP/astro-php/actions/runs/51567119815) and [all three performance and fuzz jobs](https://github.com/0penWP/astro-php/actions/runs/51567119905) passed. The corrected hosted coverage-guided run completed its 1,501 mutations without detected crashes, reaching 155,740 coverage features. The 10,000 WASM/native differential workloads also passed (same two native order-only differences). Code-generation checks reproduced the pinned WASM and PHP byte-for-byte. The original 0.1.0-rc1 commit remains unchanged on main.
+
+Same runner and four concurrent FPM workers, WordPress 7.2, OPcache off, 20 requests per case and five warm parses per successful request. Compare latency at 256 MiB because every request in both variants succeeds there:
+
+| WordPress case | rc1 | Candidate |
+|---|---:|---:|
+| Small cold | 560.69 ms | 127.33 ms |
+| Small warm | 11.64 ms | 4.68 ms |
+| Large cold | 904.80 ms | 389.08 ms |
+| Large warm | 359.64 ms | 234.29 ms |
+| 128 MiB: successful requests | 20/40 | 40/40 |
+| 128 MiB: peak PHP allocation | 92.5 MiB | 58.5 MiB |
+
+At 128 MiB candidate large median warm time was 233.04 ms and cold 418.79 ms. Baseline only succeeded on 8/20 large requests in that pool; its latency distribution is selection-biased. All raw paired FPM measurements are in `audit/evidence/performance/paired-*.json`.
+
+Upstream lazy emission proof passed on a separate three-function WASM module with the unmodified pinned upstream generator; a valid indirect call returns 42 while the unused class remains unloaded. The generic patch is separately reviewable in `patches/wasm2php-lazy.patch`. Attempted to submit it as an upstream issue without a fork or downstream identification; GitHub's connection returned HTTP 403 (Resource not accessible by integration), and the alternate browser requires GitHub sign-in. No upstream submission or public AstroPHP release occurred.
+
+The performance candidate is ready for private review. The documentation/evidence addendum does not modify the tested runtime.

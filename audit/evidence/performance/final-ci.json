@@ -1,0 +1,1 @@
+{"tested_head":"5df428ba80f106c94dc414b8a30589883277be70","parser_validation":{"run":51567119815,"jobs":7,"conclusion":"success"},"performance":{"run":51567119905,"jobs":3,"conclusion":"success"},"coverage_guided":{"mutations":1501,"observed_crashes":0,"last_reported_features":155740},"upstream_issue":"not submitted: integration HTTP 403, browser sign-in required"}
