@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 BUILD="${BUILD_DIR:-$ROOT/.build}"
 mkdir -p "$BUILD"
-BUILD="$(cd "$BUILD" && pwd)"
+BUILD="$(cd "$BUILD" && pwd -P)"
+mkdir -p "${CARGO_HOME:-$HOME/.cargo}"
+export CARGO_HOME="$(cd "${CARGO_HOME:-$HOME/.cargo}" && pwd -P)"
 ASTRO_SHA=ae89f86d9f97190b2796761ecf2b75aca599cea9
 OXC_SHA=fda989c19c36a48628b480759c49b62e2a59892c
 SHAPER_SHA=a47a3abdba42273c1bb577a1f03c98d2460c1e10
@@ -54,7 +56,7 @@ tar -xzf "$TARBALL" -C "$BUILD/binaryen" --strip-components=1
 
 # wasm2php: checked byte-string memory; leave optional inlining off.
 unset W2P_INLINE W2P_INLINE_CALLS W2P_INLINE_MAX W2P_INLINE_DEPTH
-"$PHP_BIN" -n -d memory_limit=1G "$BUILD/shaper/tools/wasm2php.php" "$BUILD/astro_parser_poc.wasm" "$BUILD/generated.php" AstroValidation --checked
+"$PHP_BIN" -n -d memory_limit=1G "$BUILD/shaper/tools/wasm2php.php" "$BUILD/astro_parser_poc.wasm" "$BUILD/generated.php" "AstroPHP\\Internal\\Generated" --checked
 grep -F 'if ($old + $n > 64)' "$BUILD/generated.php" >/dev/null
 # Deterministic build-only splitting; function bodies are unchanged.
 mkdir -p "$ROOT/generated"

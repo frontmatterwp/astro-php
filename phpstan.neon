@@ -1,0 +1,11 @@
+parameters:
+    level: 5
+    paths:
+        - src
+        - parse.php
+    scanFiles:
+        - generated/generated.php
+        - generated/init.php
+    tmpDir: tooling/phpstan-cache
+    parallel:
+        maximumNumberOfProcesses: 1

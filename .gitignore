@@ -1,0 +1,14 @@
+/.build/
+/.build-*/
+/tooling/
+/audit-tools/vendor/
+/audit-tools/.composer/
+/audit/*.jsonl
+/audit/*.log
+/audit/*.err
+/audit/*.html
+/audit/coverage/
+/audit/fuzz-corpus/
+/.phpunit.cache/
+/php-*.jsonl
+/native.raw.jsonl

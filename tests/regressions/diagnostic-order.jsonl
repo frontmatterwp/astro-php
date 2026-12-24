@@ -1,0 +1,2 @@
+{"name": "fuzz-620-003175", "source": "<script type=\"module\" define:vars={ars={ars={ars={{foo:'bar'}}>import 'foo';\nvar three = foo;</script>\n"}
+{"name": "fuzz-620-003379", "source": "<article set:html={contl={contl={contl={contl={cont"}
