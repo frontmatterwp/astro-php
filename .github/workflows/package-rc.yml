@@ -1,0 +1,72 @@
+name: Private release candidate package
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/package.sh', '.github/workflows/package-rc.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: shivammathur/setup-php@db91e1a0e48e84637d325a7ee4d2677e146ceec4
+        with:
+          php-version: '8.4'
+          tools: composer:2.9.3
+          coverage: none
+      - name: Create private archive
+        env:
+          COMPOSER_HOME: ${{ runner.temp }}/astrophp-package-composer
+          COMPOSER_AUTH: '{}'
+        run: bash scripts/package.sh 0.1.0-rc2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: astro-php-0.1.0-rc2
+          path: |
+            dist/astro-php-0.1.0-rc2.zip
+            dist/astro-php-0.1.0-rc2.sha256
+          if-no-files-found: error
+  installed-package:
+    needs: archive
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2','8.3','8.4','8.5']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: shivammathur/setup-php@db91e1a0e48e84637d325a7ee4d2677e146ceec4
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:2.9.3
+          coverage: none
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: astro-php-0.1.0-rc2
+          path: artifact
+      - name: Install the exact archived package in an isolated consumer
+        env:
+          COMPOSER_HOME: ${{ runner.temp }}/astrophp-consumer-composer
+          COMPOSER_AUTH: '{}'
+        run: |
+          (cd artifact && sha256sum -c astro-php-0.1.0-rc2.sha256)
+          mkdir -p consumer/tests unpacked
+          unzip -q artifact/astro-php-0.1.0-rc2.zip -d unpacked
+          cp tests/package-smoke.php consumer/tests/
+          cat > consumer/composer.json <<'JSON'
+          {
+            "name": "local/astrophp-consumer",
+            "type": "project",
+            "require": {"openwp/astro-php": "0.1.0-rc2"},
+            "repositories": [
+              {"type":"path","url":"../unpacked","options":{"symlink":false,"versions":{"openwp/astro-php":"0.1.0-rc2"}}},
+              {"packagist.org":false}
+            ],
+            "config":{"allow-plugins":false}
+          }
+          JSON
+          composer --working-dir=consumer install --no-dev --no-scripts --no-plugins --no-interaction
+          php -n -d memory_limit=64M consumer/tests/package-smoke.php
+          composer --working-dir=consumer show openwp/astro-php
