@@ -20,8 +20,18 @@ jobs:
       - uses: shivammathur/setup-php@db91e1a0e48e84637d325a7ee4d2677e146ceec4 # 2.36.0
         with:
           php-version: ${{ matrix.php }}
+          tools: composer:2.9.3
           coverage: none
       - run: bash tests/ci-matrix.sh
+      - name: Smoke test the dependency-free Composer API
+        env:
+          COMPOSER_HOME: ${{ runner.temp }}/astrophp-smoke-composer
+          COMPOSER_AUTH: '{}'
+          COMPOSER_ROOT_VERSION: 0.1.0
+        run: |
+          composer validate --no-check-publish --strict
+          composer dump-autoload --no-dev --no-plugins --no-scripts
+          php -n -d memory_limit=64M tests/package-smoke.php
       - if: matrix.php == '8.4'
         run: php -n -d memory_limit=64M repeat.php
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

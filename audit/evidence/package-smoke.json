@@ -1,0 +1,19 @@
+{
+  "sha256": "4f579ba238fae544da3e3655ff0e0f0da9ac695ecf486b1901525c67ce2d5414",
+  "files": 134,
+  "archive_bytes": 977133,
+  "name": "openwp/astro-php",
+  "require": {
+    "php": "^8.2",
+    "php-64bit": "*"
+  },
+  "tested_php_versions": [
+    "8.2.30",
+    "8.3.30",
+    "8.4.16",
+    "8.5.2"
+  ],
+  "lazy_autoload": true,
+  "composer_validate_strict": true,
+  "private_candidate": true
+}

@@ -1,0 +1,64 @@
+{
+  "name": "openwp/astro-php",
+  "description": "Standalone Astro syntax parser for PHP, generated from the official Astro Rust parser.",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": "^8.2",
+    "php-64bit": "*"
+  },
+  "autoload": {
+    "classmap": [
+      "src/"
+    ]
+  },
+  "archive": {
+    "exclude": [
+      "/.github",
+      "/.build",
+      "/.build-*",
+      "/tooling",
+      "/audit",
+      "/audit-tools",
+      "/tests",
+      "/wrapper",
+      "/patches",
+      "/scripts",
+      "/.phpunit.cache",
+      "/.gitignore",
+      "/generated.sha256",
+      "/generated-first.sha256",
+      "/astro_parser_poc.wasm",
+      "/build.sh",
+      "/verify.sh",
+      "/split.py",
+      "/parse.php",
+      "/batch.php",
+      "/bounds.php",
+      "/pressure.php",
+      "/repeat.php",
+      "/benchmark.php",
+      "/compare.cjs",
+      "/fixtures.jsonl",
+      "/native.jsonl",
+      "/native.raw.jsonl",
+      "/reference.jsonl",
+      "/php-*.jsonl",
+      "/matrix-*.json",
+      "/metrics-*.json",
+      "/results.json",
+      "/screening-results.json",
+      "/repeat-final.json",
+      "/*.log",
+      "/phpunit.xml",
+      "/phpstan.neon",
+      "/infection.json5",
+      "/vendor",
+      "/dist",
+      "/composer.lock"
+    ]
+  },
+  "config": {
+    "allow-plugins": false
+  }
+}

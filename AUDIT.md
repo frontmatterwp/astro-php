@@ -1,6 +1,6 @@
 # AstroPHP production-readiness audit (24 Dec 2026)
 
-**Status: hardened private candidate; not cleared for public release.** The earlier optimized baseline is preserved at [16b2551](https://github.com/0penWP/astro-php/commit/16b2551ed0fc78917fb2d3bf0802fa90a567d184). The current parser is still automatically generated from the official, unmodified Astro Rust parser. No public publication, Composer distribution package, rendering, or WordPress integration has been created.
+**Status: privately packaged release candidate; hosted validation completed. Public release still requires owner approval.** The earlier optimized baseline is preserved at [16b2551](https://github.com/0penWP/astro-php/commit/16b2551ed0fc78917fb2d3bf0802fa90a567d184). The current parser is still automatically generated from the official, unmodified Astro Rust parser. No public publication, rendering, or WordPress integration has been created. The Composer candidate is private.
 
 ## Actual findings and fixes
 
@@ -54,6 +54,38 @@ Defaults/configurable ceilings: valid UTF-8, max input 512 KiB, WASM heap max 4 
 - Extend fuzz coverage and run additional adversarial testing. 22.75% basic-block coverage is not sufficient to claim exhaustive security. Verify further memory instructions, runtime helper edge cases, platform differences and package-level embedding.
 - Review the native-vs-WASM diagnostic-order limitation; parser output remains faithful to actual WASM, no change to upstream parser.
 - Licensing inventory from locked Cargo metadata found 85 third-party packages with declared licenses (MIT/Apache-2.0 alternatives, Unicode-3.0, Boost, LLVM exception, etc.) plus our undeclared wrapper. Existing main upstream notices retained and incorrect banner corrected; complete per-dependency notice/attribution inventory and choose project license before publication. No assertion of legal clearance.
-- No Composer distribution package or publication until the release gate is deliberately passed and owner approves. A namespaced internal parsing API exists for testing, not a release.
+- The private Composer release candidate was prepared after hosted validation passed. No public publication until owner approves. Remaining coverage and platform limitations still apply.
 
 Rebuild: `bash build.sh`; test: `bash verify.sh`; all build tools/versions pinned. Detailed observed results are in `audit/evidence/`; workflow definitions configure private automation only. Runtime remains standard 64-bit PHP, no additional extensions, Composer, external processes, JavaScript or WASM runtime.
+
+
+## Hosted validation and private packaging addendum (24 Dec 2026)
+
+[Final hosted audit run 51553606800](https://github.com/0penWP/astro-php/actions/runs/51553606800) passed every job: PHP 8.2–8.5, deterministic build, numeric specification checks, security tooling, mutation testing, license verification, and the controlled four-worker WordPress/FPM benchmark. Earlier runner configuration failures were fixed by using build-only mbstring without `-n` for the transpiler, isolating Composer authentication from setup-php's invalid token, and using the established cgi-fcgi benchmark client. Runtime compatibility tests still use `php -n`.
+
+### Mutation testing
+
+The initial hosted Infection run had 97 killed, 102 escaped, covered-code MSI 48%. Added 21 boundary/guard tests (26 PHPUnit tests, 50 assertions total), including re-entry, allowed/rejected limits, time, steps, recursion, host memory, and recovery. Final hosted Infection: **140 killed, 78 escaped, covered-code MSI 64%, mutation code coverage 100%** for the tested handwritten source. This is not exhaustive proof: some escaped mutants concern threshold changes, defense-in-depth pointer checks, and other untested branches. Coverage-guided generated-code basic-block coverage remains 22.75% in the prior local run; scheduled differential/coverage jobs extend coverage over time. No claim of millions of completed local inputs.
+
+### Actual concurrent WordPress/FPM benchmark
+
+PHP 8.4.16 FPM, four workers, 20 requests per case, five warm parses per successful request, OPcache disabled. These were real local Unix-socket FastCGI requests on the hosted runner.
+
+| Fixture / host limit | Successful | Controlled resource rejections | warm median/p95/p99 ms | peak PHP allocation |
+|---|---:|---:|---|---:|
+| Standalone small / 128 MiB | 20/20 | 0 | 12.76 / 19.72 / 23.16 | 52.0 MiB |
+| Standalone node-heavy 4.4 KB / 128 MiB | 20/20 | 0 | 284.18 / 332.38 / 373.66 | 52.0 MiB |
+| WordPress small / 128 MiB | 12/20 | 8 | 12.62 / 15.69 / 23.10 | 92.5 MiB |
+| WordPress node-heavy / 128 MiB | 9/20 | 11 | 288.88 / 314.16 / 327.48 | 92.5 MiB |
+| WordPress small / 256 MiB | 20/20 | 0 | 12.67 / 15.29 / 15.69 | 92.5 MiB |
+| WordPress node-heavy / 256 MiB | 20/20 | 0 | 277.17 / 320.40 / 344.43 | 92.5 MiB |
+
+WordPress FPM cached allocator pages made available headroom differ across requests. The 128 MiB rejection is intentional and recoverable, not a successful parse; the guard was **not** weakened. All WordPress requests at 256 MiB succeeded; no parser code raises the host limit. Peak RSS was approximately 119–120 MiB for WordPress. These measurements confirm that AstroPHP is intended for explicit authoring/build/save workflows and should not be run unconditionally on every page load.
+
+### Licensing and package
+
+The pinned cargo-about 0.9.3 license scan passed with the exact locked graph (86 packages) and the allowed permissive SPDX options. Included 31 selected license text groups, 42 deduplicated actual upstream license/NOTICE/copyright text groups, the exact OXC Index source notice, and Rust standard-library copyright notices. See LICENSING.md and THIRD_PARTY_NOTICES.txt. The first-party MIT license is a private release proposal; the upstream third-party terms remain applicable.
+
+The private Composer candidate uses only PHP >=8.2 (64-bit). No runtime Composer dependencies or mandatory extensions. A local Composer consumer installed the private package and exercised lazy autoloading, exact AST output, and compatibility on PHP 8.2.30, 8.3.30, 8.4.16 and 8.5.2 with `php -n` and 64 MiB. No public registry registration or tag has been made.
+
+**Release assessment:** the requested hosted validation, technical license review and private packaging are complete. Public publication still needs owner approval, and remaining diagnostic-order, mutation/coverage, hostile-input and host-memory limitations must remain disclosed.

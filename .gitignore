@@ -12,3 +12,7 @@
 /.phpunit.cache/
 /php-*.jsonl
 /native.raw.jsonl
+
+/vendor/
+/dist/
+/composer.lock
