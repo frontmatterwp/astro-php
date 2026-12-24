@@ -1,0 +1,92 @@
+name: Extended fuzz and upstream check
+on:
+  schedule:
+    - cron: '20 3 * * 0'
+  workflow_dispatch:
+    inputs:
+      cases_per_seed:
+        description: 'Differential inputs per seed (1–250000)'
+        required: false
+        default: 50000
+        type: number
+permissions:
+  contents: read
+jobs:
+  differential:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [620, 621, 622, 623]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - uses: shivammathur/setup-php@db91e1a0e48e84637d325a7ee4d2677e146ceec4
+        with:
+          php-version: '8.4'
+          coverage: none
+      - run: mkdir -p audit tooling && npm install --prefix tooling/reference --no-save --ignore-scripts @astrojs/compiler-binding@0.6.0
+      - run: node tests/regression-order.cjs
+      - name: Run differential comparisons
+        env:
+          CASES: ${{ inputs.cases_per_seed || 50000 }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          [[ "$CASES" =~ ^[0-9]+$ ]] && (( CASES >= 1 && CASES <= 250000 ))
+          python3 tests/differential.py --count "$CASES" --seed "$SEED" --php "$(command -v php)" --native tests/wasm-reference.cjs --output audit/wasm-fuzz.json --chunk 500
+          python3 tests/differential.py --count "$CASES" --seed "$SEED" --php "$(command -v php)" --native tests/native-reference.cjs --output audit/native-fuzz.json --chunk 500 --allow-order-only
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fuzz-seed-${{ matrix.seed }}
+          path: audit/*.json
+  coverage-guided:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: shivammathur/setup-php@db91e1a0e48e84637d325a7ee4d2677e146ceec4
+        with:
+          php-version: '8.4'
+          tools: composer:2.9.3
+          coverage: none
+      - run: composer --working-dir=audit-tools install --no-plugins --no-scripts --prefer-dist --no-interaction
+      - run: mkdir -p audit && python3 tests/seed-corpus.py audit/fuzz-corpus
+      - run: php -d memory_limit=2G audit-tools/vendor/bin/php-fuzzer fuzz --max-runs 50000 --timeout 10 tests/fuzz-target.php audit/fuzz-corpus | tee audit/coverage-fuzz.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: coverage-guided-fuzz
+          path: |
+            audit/coverage-fuzz.log
+            audit/fuzz-corpus/
+            crash-*.txt
+  upstream:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Detect upstream releases (no automatic update)
+        run: |
+          pinned=$(sed -n 's/^ASTRO_SHA=//p' build.sh)
+          latest=$(git ls-remote https://github.com/withastro/compiler-rs HEAD | cut -f1)
+          echo "Pinned: $pinned; upstream HEAD: $latest"
+          curl -fsSL https://api.github.com/repos/withastro/compiler-rs/releases/latest || true
+          if [ "$pinned" != "$latest" ]; then echo "::warning::Astro upstream changed; review and rerun validation before updating pin."; fi
+  wordpress-fpm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: shivammathur/setup-php@db91e1a0e48e84637d325a7ee4d2677e146ceec4
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3
+      - run: bash tests/run-wp-fpm.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: wordpress-fpm-benchmark
+          path: audit/fpm-*

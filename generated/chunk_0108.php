@@ -863,8 +863,7 @@ do {
 $t19 = $l1; if ($t19 < 0 || $t19 + 4 > $__astroPHP_N) __oob($t19);
 $t20 = $l1 + 4; if ($t20 < 0 || $t20 + 4 > $__astroPHP_N) __oob($t20);
 $t21 = (unpack('V', $__astroPHP_M, $t20)[1]) + 12; if ($t21 < 0 || $t21 + 4 > $__astroPHP_N) __oob($t21);
-global $__astroPHP_T;
-$t22 = ($__astroPHP_T[unpack('V', $__astroPHP_M, $t21)[1]])(unpack('V', $__astroPHP_M, $t19)[1], 1159300, 2);
+$t22 = (__indirect(unpack('V', $__astroPHP_M, $t21)[1], 'I32,I32,I32->I32'))(unpack('V', $__astroPHP_M, $t19)[1], 1159300, 2);
 $t23 = ($t22 === 0);
 if ($t23) { break 1; }
 $l4 = 1;
@@ -943,8 +942,7 @@ $t1 = $l1 + 4; if ($t1 < 0 || $t1 + 4 > $__astroPHP_N) __oob($t1);
 $l5 = unpack('V', $__astroPHP_M, $t1)[1];
 $t2 = $l5 + 16; if ($t2 < 0 || $t2 + 4 > $__astroPHP_N) __oob($t2);
 $l1 = unpack('V', $__astroPHP_M, $t2)[1];
-global $__astroPHP_T;
-$t3 = ($__astroPHP_T[$l1])($l4, 39);
+$t3 = (__indirect($l1, 'I32,I32->I32'))($l4, 39);
 $t4 = $t3;
 if ($t4) { break 1; }
 $l3 = 1;
@@ -957,8 +955,7 @@ $l0 = ord($__astroPHP_M[$t6]);
 $t7 = ($l0 < 129);
 if ($t7) { break 1; }
 $t8 = $l2; if ($t8 < 0 || $t8 + 4 > $__astroPHP_N) __oob($t8);
-global $__astroPHP_T;
-$t9 = ($__astroPHP_T[$l1])($l4, unpack('V', $__astroPHP_M, $t8)[1]);
+$t9 = (__indirect($l1, 'I32,I32->I32'))($l4, unpack('V', $__astroPHP_M, $t8)[1]);
 $t10 = ($t9 === 0);
 if ($t10) { break 2; }
 break 3;
@@ -966,13 +963,11 @@ break 3;
 $t11 = $l2 + 12; if ($t11 < 0 || $t11 + 1 > $__astroPHP_N) __oob($t11);
 $l6 = ord($__astroPHP_M[$t11]);
 $t12 = $l5 + 12; if ($t12 < 0 || $t12 + 4 > $__astroPHP_N) __oob($t12);
-global $__astroPHP_T;
-$t13 = ($__astroPHP_T[unpack('V', $__astroPHP_M, $t12)[1]])($l4, ($l2 + $l6) & 0xFFFFFFFF, ($l0 - $l6) & 0xFFFFFFFF);
+$t13 = (__indirect(unpack('V', $__astroPHP_M, $t12)[1], 'I32,I32,I32->I32'))($l4, ($l2 + $l6) & 0xFFFFFFFF, ($l0 - $l6) & 0xFFFFFFFF);
 $t14 = $t13;
 if ($t14) { break 2; }
 } while (false);
-global $__astroPHP_T;
-$t15 = ($__astroPHP_T[$l1])($l4, 39);
+$t15 = (__indirect($l1, 'I32,I32->I32'))($l4, 39);
 $l3 = $t15;
 } while (false);
 $__astroPHP_G0 = ($l2 + 16) & 0xFFFFFFFF;
@@ -1039,8 +1034,7 @@ global $__astroPHP_M, $__astroPHP_N;
 $t0 = $l0; if ($t0 < 0 || $t0 + 4 > $__astroPHP_N) __oob($t0);
 $t1 = $l0 + 4; if ($t1 < 0 || $t1 + 4 > $__astroPHP_N) __oob($t1);
 $t2 = (unpack('V', $__astroPHP_M, $t1)[1]) + 12; if ($t2 < 0 || $t2 + 4 > $__astroPHP_N) __oob($t2);
-global $__astroPHP_T;
-$t3 = ($__astroPHP_T[unpack('V', $__astroPHP_M, $t2)[1]])(unpack('V', $__astroPHP_M, $t0)[1], $l1);
+$t3 = (__indirect(unpack('V', $__astroPHP_M, $t2)[1], 'I32,I32->I32'))(unpack('V', $__astroPHP_M, $t0)[1], $l1);
 return $t3;
 } finally { \AstroPHP\Internal\Budget::leave(); }
 }

@@ -363,8 +363,7 @@ $l13 = ($l6 + (__mul32($l3, ($l7 ^ 4294967295)))) & 0xFFFFFFFF;
 $l14 = ($l13 + $l9) & 0xFFFFFFFF;
 while (true) {
 \AstroPHP\Internal\Budget::tick();
-global $__astroPHP_T;
-$t13 = ($__astroPHP_T[$l12])($l1, $l0, $l7);
+$t13 = (__indirect($l12, 'I32,I32,I32->I64'))($l1, $l0, $l7);
 $l19 = $t13;
 $t14 = f2638($l0, $l19);
 $l2 = $t14;

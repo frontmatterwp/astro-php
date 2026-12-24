@@ -1,0 +1,125 @@
+{
+  "total": 529,
+  "referenceNativeMatches": 529,
+  "groups": {
+    "compiler-fixtures": 504,
+    "official-parser-inline": 11,
+    "oxc-parser-inline": 8,
+    "supplemental": 6
+  },
+  "versions": {
+    "8.2.30": {
+      "ast": 529,
+      "diagnostics": 529,
+      "full": 529,
+      "errorCases": 11,
+      "parseFailures": 0,
+      "groups": {
+        "compiler-fixtures": {
+          "total": 504,
+          "pass": 504
+        },
+        "official-parser-inline": {
+          "total": 11,
+          "pass": 11
+        },
+        "oxc-parser-inline": {
+          "total": 8,
+          "pass": 8
+        },
+        "supplemental": {
+          "total": 6,
+          "pass": 6
+        }
+      },
+      "minMs": null,
+      "medianMs": null,
+      "maxMs": null
+    },
+    "8.3.30": {
+      "ast": 529,
+      "diagnostics": 529,
+      "full": 529,
+      "errorCases": 11,
+      "parseFailures": 0,
+      "groups": {
+        "compiler-fixtures": {
+          "total": 504,
+          "pass": 504
+        },
+        "official-parser-inline": {
+          "total": 11,
+          "pass": 11
+        },
+        "oxc-parser-inline": {
+          "total": 8,
+          "pass": 8
+        },
+        "supplemental": {
+          "total": 6,
+          "pass": 6
+        }
+      },
+      "minMs": null,
+      "medianMs": null,
+      "maxMs": null
+    },
+    "8.4.16": {
+      "ast": 529,
+      "diagnostics": 529,
+      "full": 529,
+      "errorCases": 11,
+      "parseFailures": 0,
+      "groups": {
+        "compiler-fixtures": {
+          "total": 504,
+          "pass": 504
+        },
+        "official-parser-inline": {
+          "total": 11,
+          "pass": 11
+        },
+        "oxc-parser-inline": {
+          "total": 8,
+          "pass": 8
+        },
+        "supplemental": {
+          "total": 6,
+          "pass": 6
+        }
+      },
+      "minMs": null,
+      "medianMs": null,
+      "maxMs": null
+    },
+    "8.5.2": {
+      "ast": 529,
+      "diagnostics": 529,
+      "full": 529,
+      "errorCases": 11,
+      "parseFailures": 0,
+      "groups": {
+        "compiler-fixtures": {
+          "total": 504,
+          "pass": 504
+        },
+        "official-parser-inline": {
+          "total": 11,
+          "pass": 11
+        },
+        "oxc-parser-inline": {
+          "total": 8,
+          "pass": 8
+        },
+        "supplemental": {
+          "total": 6,
+          "pass": 6
+        }
+      },
+      "minMs": null,
+      "medianMs": null,
+      "maxMs": null
+    }
+  },
+  "failures": []
+}

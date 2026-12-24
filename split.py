@@ -11,6 +11,10 @@ tail=s.index('function __init(): void {')
 assert matches and matches[-1].start()<tail
 assert len(matches)==len(set(m.group(0) for m in matches))
 prefix=s[:matches[0].start()]
+# Upstream wasm2php has a HarfBuzz-specific banner, which is not true of this input.
+start=prefix.index('// HarfBuzz (Old MIT')
+end=prefix.index('namespace ',start)
+prefix=prefix[:start]+'// Astro compiler-rs / OXC compiled to WebAssembly; translated using wasm2php.\n// See LICENSE-astro-compiler, LICENSE-oxc and LICENSE-wasm2php; dependency notices apply.\n'+prefix[end:]
 ns=re.search(r'^namespace ([^;]+);$',prefix,re.M).group(1)
 assert ns==r'AstroPHP\Internal\Generated'
 budget=r'\AstroPHP\Internal\Budget'

@@ -30,9 +30,9 @@ def run(cmd,items,timeout):
   except (ValueError,KeyError):pass
  return results,rc,err
 def main():
- p=argparse.ArgumentParser();p.add_argument('--count',type=int,default=1000);p.add_argument('--seed',type=int,default=620);p.add_argument('--php',required=True);p.add_argument('--native',required=True);p.add_argument('--output',default='audit/differential.json');p.add_argument('--chunk',type=int,default=40);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--count',type=int,default=1000);p.add_argument('--seed',type=int,default=620);p.add_argument('--php',required=True);p.add_argument('--native',required=True);p.add_argument('--output',default='audit/differential.json');p.add_argument('--chunk',type=int,default=40);p.add_argument('--allow-order-only',action='store_true');a=p.parse_args()
  fixtures=list(mutations(a.count,a.seed));start=time.monotonic()
- stats={'seed':a.seed,'generated':len(fixtures),'matches':0,'mismatches':0,'php_rejections':0,'reference_rejections':0,'process_failures':0,'regressions':[]}
+ stats={'seed':a.seed,'generated':len(fixtures),'matches':0,'mismatches':0,'order_only':0,'php_rejections':0,'reference_rejections':0,'process_failures':0,'regressions':[]}
  def equal(x,y):
   # Compare structure with bool distinct from number, JSON numeric representations equivalent.
   if isinstance(x,bool) or isinstance(y,bool):return type(x)==type(y) and x==y
@@ -49,6 +49,8 @@ def main():
    if not l.get('result') and ('error' in l or lrc):stats['reference_rejections']+=1
    elif not r.get('result') and ('error' in r or rrc):stats['php_rejections']+=1
    elif 'result' in l and 'result' in r and equal(l['result'],r['result']):stats['matches']+=1;continue
+   elif 'result' in l and 'result' in r and equal(l['result']['ast'],r['result']['ast']) and sorted(json.dumps(d,sort_keys=True,ensure_ascii=True) for d in l['result']['diagnostics'])==sorted(json.dumps(d,sort_keys=True,ensure_ascii=True) for d in r['result']['diagnostics']):
+    stats['order_only']+=1
    else:stats['mismatches']+=1
    if lrc or rrc:stats['process_failures']+=1
    # bounded saved reproducers; all fixture names remain deterministic from seed
@@ -59,4 +61,5 @@ def main():
  stats['seconds']=round(time.monotonic()-start,3)
  pathlib.Path(a.output).write_text(json.dumps(stats,ensure_ascii=False,indent=2))
  print({k:v for k,v in stats.items() if k!='regressions'})
+ if stats['mismatches'] or stats['process_failures'] or stats['php_rejections'] or stats['reference_rejections'] or (stats['order_only'] and not a.allow_order_only): raise SystemExit(1)
 if __name__=='__main__':main()

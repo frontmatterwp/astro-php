@@ -1,0 +1,23 @@
+{
+  "generated/": {
+    "files": 113,
+    "covered_blocks": 31482,
+    "total_blocks": 138490,
+    "percent": 22.73232724384432
+  },
+  "src/": {
+    "files": 3,
+    "covered_blocks": 44,
+    "total_blocks": 73,
+    "percent": 60.273972602739725
+  },
+  "all": {
+    "files": 117,
+    "covered_blocks": 31528,
+    "total_blocks": 138569,
+    "percent": 22.75256370472472
+  },
+  "runs": 1501,
+  "coverage_features": 115987,
+  "corpus_entries": 677
+}

@@ -1,0 +1,405 @@
+{
+  "seed": 620,
+  "generated": 10000,
+  "matches": 9998,
+  "mismatches": 0,
+  "order_only": 2,
+  "php_rejections": 0,
+  "reference_rejections": 0,
+  "process_failures": 0,
+  "regressions": [
+    {
+      "fixture": {
+        "name": "fuzz-620-003175",
+        "source": "<script type=\"module\" define:vars={ars={ars={ars={{foo:'bar'}}>import 'foo';\nvar three = foo;</script>\n"
+      },
+      "native": {
+        "ast": {
+          "type": "AstroRoot",
+          "frontmatter": {
+            "type": "AstroFrontmatter",
+            "program": {
+              "type": "Program",
+              "body": [],
+              "sourceType": "module",
+              "hashbang": null,
+              "start": 0,
+              "end": 0
+            },
+            "start": 0,
+            "end": 0
+          },
+          "body": [
+            {
+              "type": "JSXElement",
+              "openingElement": {
+                "type": "JSXOpeningElement",
+                "name": {
+                  "type": "JSXIdentifier",
+                  "name": "this",
+                  "start": 0,
+                  "end": 0
+                },
+                "typeArguments": null,
+                "attributes": [],
+                "selfClosing": true,
+                "start": 0,
+                "end": 0
+              },
+              "children": [],
+              "closingElement": null,
+              "start": 0,
+              "end": 0
+            }
+          ],
+          "comments": [],
+          "start": 0,
+          "end": 103
+        },
+        "diagnostics": [
+          {
+            "severity": "error",
+            "text": "Unexpected token",
+            "hint": "",
+            "labels": [
+              {
+                "text": null,
+                "start": 50,
+                "end": 51,
+                "line": 1,
+                "column": 50
+              }
+            ]
+          },
+          {
+            "severity": "error",
+            "text": "Invalid assignment in object literal",
+            "hint": "Did you mean to use a ':'? An '=' can only follow a property name when the containing object literal is part of a destructuring pattern.",
+            "labels": [
+              {
+                "text": null,
+                "start": 45,
+                "end": 103,
+                "line": 1,
+                "column": 45
+              }
+            ]
+          },
+          {
+            "severity": "error",
+            "text": "Invalid assignment in object literal",
+            "hint": "Did you mean to use a ':'? An '=' can only follow a property name when the containing object literal is part of a destructuring pattern.",
+            "labels": [
+              {
+                "text": null,
+                "start": 40,
+                "end": 103,
+                "line": 1,
+                "column": 40
+              }
+            ]
+          }
+        ]
+      },
+      "php": {
+        "ast": {
+          "type": "AstroRoot",
+          "frontmatter": {
+            "type": "AstroFrontmatter",
+            "program": {
+              "type": "Program",
+              "body": [],
+              "sourceType": "module",
+              "hashbang": null,
+              "start": 0,
+              "end": 0
+            },
+            "start": 0,
+            "end": 0
+          },
+          "body": [
+            {
+              "type": "JSXElement",
+              "openingElement": {
+                "type": "JSXOpeningElement",
+                "name": {
+                  "type": "JSXIdentifier",
+                  "name": "this",
+                  "start": 0,
+                  "end": 0
+                },
+                "typeArguments": null,
+                "attributes": [],
+                "selfClosing": true,
+                "start": 0,
+                "end": 0
+              },
+              "children": [],
+              "closingElement": null,
+              "start": 0,
+              "end": 0
+            }
+          ],
+          "comments": [],
+          "start": 0,
+          "end": 103
+        },
+        "diagnostics": [
+          {
+            "hint": "",
+            "labels": [
+              {
+                "column": 50,
+                "end": 51,
+                "line": 1,
+                "start": 50,
+                "text": null
+              }
+            ],
+            "severity": "error",
+            "text": "Unexpected token"
+          },
+          {
+            "hint": "Did you mean to use a ':'? An '=' can only follow a property name when the containing object literal is part of a destructuring pattern.",
+            "labels": [
+              {
+                "column": 40,
+                "end": 103,
+                "line": 1,
+                "start": 40,
+                "text": null
+              }
+            ],
+            "severity": "error",
+            "text": "Invalid assignment in object literal"
+          },
+          {
+            "hint": "Did you mean to use a ':'? An '=' can only follow a property name when the containing object literal is part of a destructuring pattern.",
+            "labels": [
+              {
+                "column": 45,
+                "end": 103,
+                "line": 1,
+                "start": 45,
+                "text": null
+              }
+            ],
+            "severity": "error",
+            "text": "Invalid assignment in object literal"
+          }
+        ]
+      }
+    },
+    {
+      "fixture": {
+        "name": "fuzz-620-003379",
+        "source": "<article set:html={contl={contl={contl={contl={cont"
+      },
+      "native": {
+        "ast": {
+          "type": "AstroRoot",
+          "frontmatter": {
+            "type": "AstroFrontmatter",
+            "program": {
+              "type": "Program",
+              "body": [],
+              "sourceType": "module",
+              "hashbang": null,
+              "start": 0,
+              "end": 0
+            },
+            "start": 0,
+            "end": 0
+          },
+          "body": [
+            {
+              "type": "JSXElement",
+              "openingElement": {
+                "type": "JSXOpeningElement",
+                "name": {
+                  "type": "JSXIdentifier",
+                  "name": "this",
+                  "start": 0,
+                  "end": 0
+                },
+                "typeArguments": null,
+                "attributes": [],
+                "selfClosing": true,
+                "start": 0,
+                "end": 0
+              },
+              "children": [],
+              "closingElement": null,
+              "start": 0,
+              "end": 0
+            }
+          ],
+          "comments": [],
+          "start": 0,
+          "end": 51
+        },
+        "diagnostics": [
+          {
+            "severity": "error",
+            "text": "Expected `}` but found `EOF`",
+            "hint": "",
+            "labels": [
+              {
+                "text": "`}` expected",
+                "start": 51,
+                "end": 51,
+                "line": 1,
+                "column": 51
+              }
+            ]
+          },
+          {
+            "severity": "error",
+            "text": "Invalid assignment in object literal",
+            "hint": "Did you mean to use a ':'? An '=' can only follow a property name when the containing object literal is part of a destructuring pattern.",
+            "labels": [
+              {
+                "text": null,
+                "start": 33,
+                "end": 51,
+                "line": 1,
+                "column": 33
+              }
+            ]
+          },
+          {
+            "severity": "error",
+            "text": "Invalid assignment in object literal",
+            "hint": "Did you mean to use a ':'? An '=' can only follow a property name when the containing object literal is part of a destructuring pattern.",
+            "labels": [
+              {
+                "text": null,
+                "start": 40,
+                "end": 51,
+                "line": 1,
+                "column": 40
+              }
+            ]
+          },
+          {
+            "severity": "error",
+            "text": "Invalid assignment in object literal",
+            "hint": "Did you mean to use a ':'? An '=' can only follow a property name when the containing object literal is part of a destructuring pattern.",
+            "labels": [
+              {
+                "text": null,
+                "start": 26,
+                "end": 51,
+                "line": 1,
+                "column": 26
+              }
+            ]
+          }
+        ]
+      },
+      "php": {
+        "ast": {
+          "type": "AstroRoot",
+          "frontmatter": {
+            "type": "AstroFrontmatter",
+            "program": {
+              "type": "Program",
+              "body": [],
+              "sourceType": "module",
+              "hashbang": null,
+              "start": 0,
+              "end": 0
+            },
+            "start": 0,
+            "end": 0
+          },
+          "body": [
+            {
+              "type": "JSXElement",
+              "openingElement": {
+                "type": "JSXOpeningElement",
+                "name": {
+                  "type": "JSXIdentifier",
+                  "name": "this",
+                  "start": 0,
+                  "end": 0
+                },
+                "typeArguments": null,
+                "attributes": [],
+                "selfClosing": true,
+                "start": 0,
+                "end": 0
+              },
+              "children": [],
+              "closingElement": null,
+              "start": 0,
+              "end": 0
+            }
+          ],
+          "comments": [],
+          "start": 0,
+          "end": 51
+        },
+        "diagnostics": [
+          {
+            "hint": "",
+            "labels": [
+              {
+                "column": 51,
+                "end": 51,
+                "line": 1,
+                "start": 51,
+                "text": "`}` expected"
+              }
+            ],
+            "severity": "error",
+            "text": "Expected `}` but found `EOF`"
+          },
+          {
+            "hint": "Did you mean to use a ':'? An '=' can only follow a property name when the containing object literal is part of a destructuring pattern.",
+            "labels": [
+              {
+                "column": 33,
+                "end": 51,
+                "line": 1,
+                "start": 33,
+                "text": null
+              }
+            ],
+            "severity": "error",
+            "text": "Invalid assignment in object literal"
+          },
+          {
+            "hint": "Did you mean to use a ':'? An '=' can only follow a property name when the containing object literal is part of a destructuring pattern.",
+            "labels": [
+              {
+                "column": 26,
+                "end": 51,
+                "line": 1,
+                "start": 26,
+                "text": null
+              }
+            ],
+            "severity": "error",
+            "text": "Invalid assignment in object literal"
+          },
+          {
+            "hint": "Did you mean to use a ':'? An '=' can only follow a property name when the containing object literal is part of a destructuring pattern.",
+            "labels": [
+              {
+                "column": 40,
+                "end": 51,
+                "line": 1,
+                "start": 40,
+                "text": null
+              }
+            ],
+            "severity": "error",
+            "text": "Invalid assignment in object literal"
+          }
+        ]
+      }
+    }
+  ],
+  "seconds": 61.241
+}

@@ -1,0 +1,10 @@
+(module
+ (type $same (func (param i32) (result i32)))
+ (type $different (func (param i64) (result i64)))
+ (table 3 funcref)
+ (func $ok (type $same) (param i32) (result i32) local.get 0)
+ (func $other (type $different) (param i64) (result i64) local.get 0)
+ (elem (i32.const 0) $ok $other)
+ (func (export "invoke") (param i32 i32) (result i32)
+   local.get 0 local.get 1 call_indirect (type $same))
+)

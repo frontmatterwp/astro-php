@@ -486,8 +486,7 @@ $t10 = ($l2 === 0);
 if ($t10) { break 2; }
 $l11 = 0;
 $l12 = ((((((__ctz64($l2)) & 0xFFFFFFFF)) >> (3 & 31)) + $l8) & 0xFFFFFFFF) & $l7;
-global $__astroPHP_T;
-$t11 = ($__astroPHP_T[$l9])($l3, $l12);
+$t11 = (__indirect($l9, 'I32,I32->I32'))($l3, $l12);
 $t12 = $t11;
 if ($t12) { break 4; }
 $l2 = (__add64($l2, -1)) & $l2;

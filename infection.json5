@@ -1,0 +1,8 @@
+{
+  "source": {"directories": ["src"]},
+  "phpUnit": {"configDir": ".", "customPath": "audit-tools/vendor/bin/phpunit"},
+  "testFramework": "phpunit",
+  "timeout": 15,
+  "mutators": {"@default": true},
+  "logs": {"text": "audit/infection.log"}
+}

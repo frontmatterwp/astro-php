@@ -1,0 +1,14 @@
+{
+  "version": "8.5.2",
+  "wrapper_load_ms": 0.077175,
+  "wrapper_memory": 478272,
+  "first_parse_ms": 25.914421,
+  "median_warm_ms": 2.378919,
+  "p95_warm_ms": 7.231441,
+  "p99_warm_ms": 29.67111,
+  "rss_kib": 71836,
+  "opcache_memory": null,
+  "peak_used": 48667256,
+  "peak_allocated": 55582720,
+  "cases": 529
+}

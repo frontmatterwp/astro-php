@@ -46,6 +46,7 @@ final class Parser
             $GLOBALS['__astroPHP_M']='';
             $GLOBALS['__astroPHP_N']=0;
             $GLOBALS['__astroPHP_T']=[];
+            $GLOBALS['__astroPHP_TS']=[];
             $GLOBALS['__astroPHP_G0']=0;
             Budget::end();
             if (!$completed) gc_mem_caches();

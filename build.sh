@@ -27,11 +27,12 @@ checkout https://github.com/naokin0415/opentype-shaper "$SHAPER_SHA" "$BUILD/sha
 cmp "$BUILD/astro/crates/astro_napi/src/ast_comments.rs" "$ROOT/wrapper/src/ast_comments.rs"
 cmp "$BUILD/astro/crates/astro_codegen/src/diagnostic.rs" "$ROOT/wrapper/src/diagnostic.rs"
 grep -q "$OXC_SHA" "$ROOT/wrapper/Cargo.lock"
-if git -C "$BUILD/shaper" apply --check "$ROOT/patches/wasm2php.patch" 2>/dev/null; then
-    git -C "$BUILD/shaper" apply "$ROOT/patches/wasm2php.patch"
-elif ! git -C "$BUILD/shaper" apply --reverse --check "$ROOT/patches/wasm2php.patch"; then
-    echo "Transpiler patch does not apply" >&2; exit 1
-fi
+# Only these files in the isolated pinned build checkout are regenerated.
+for f in tools/wasm2php.php tools/wasm2php-runtime.php.inc; do
+    git -C "$BUILD/shaper" show "$SHAPER_SHA:$f" > "$BUILD/shaper/$f"
+done
+git -C "$BUILD/shaper" apply --check "$ROOT/patches/wasm2php.patch"
+git -C "$BUILD/shaper" apply "$ROOT/patches/wasm2php.patch"
 rustup toolchain install "$RUST" --profile minimal
 rustup target add wasm32-unknown-unknown --toolchain "$RUST"
 export CARGO_NET_GIT_FETCH_WITH_CLI=true
