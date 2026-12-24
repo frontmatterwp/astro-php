@@ -1,0 +1,98 @@
+[
+  {
+    "memory_limit": "256M",
+    "wp": false,
+    "large": false,
+    "requests": 20,
+    "successful": 20,
+    "resource_rejections": 0,
+    "rejection_reasons": [],
+    "pre_parser_allocated": 10485760,
+    "worker_pids": 4,
+    "first_ms": {
+      "median": 212.688117,
+      "p95": 266.188827,
+      "p99": 276.963498
+    },
+    "warm_ms": {
+      "median": 8.175183,
+      "p95": 12.260626,
+      "p99": 14.856439
+    },
+    "peak_allocated": 12582912,
+    "peak_used": 11531584,
+    "rss_kib": 38956
+  },
+  {
+    "memory_limit": "256M",
+    "wp": false,
+    "large": true,
+    "requests": 20,
+    "successful": 20,
+    "resource_rejections": 0,
+    "rejection_reasons": [],
+    "pre_parser_allocated": 16777216,
+    "worker_pids": 4,
+    "first_ms": {
+      "median": 660.650951,
+      "p95": 872.109825,
+      "p99": 872.161574
+    },
+    "warm_ms": {
+      "median": 375.573558,
+      "p95": 438.664166,
+      "p99": 538.773992
+    },
+    "peak_allocated": 18874368,
+    "peak_used": 16006728,
+    "rss_kib": 44736
+  },
+  {
+    "memory_limit": "256M",
+    "wp": true,
+    "large": false,
+    "requests": 20,
+    "successful": 20,
+    "resource_rejections": 0,
+    "rejection_reasons": [],
+    "pre_parser_allocated": 55050240,
+    "worker_pids": 4,
+    "first_ms": {
+      "median": 227.708033,
+      "p95": 241.757214,
+      "p99": 246.454399
+    },
+    "warm_ms": {
+      "median": 8.26387,
+      "p95": 15.071009,
+      "p99": 16.445298
+    },
+    "peak_allocated": 57147392,
+    "peak_used": 54144784,
+    "rss_kib": 81884
+  },
+  {
+    "memory_limit": "256M",
+    "wp": true,
+    "large": true,
+    "requests": 20,
+    "successful": 20,
+    "resource_rejections": 0,
+    "rejection_reasons": [],
+    "pre_parser_allocated": 59244544,
+    "worker_pids": 4,
+    "first_ms": {
+      "median": 662.972856,
+      "p95": 702.499575,
+      "p99": 708.927831
+    },
+    "warm_ms": {
+      "median": 375.246353,
+      "p95": 411.478665,
+      "p99": 424.918032
+    },
+    "peak_allocated": 61341696,
+    "peak_used": 58685536,
+    "rss_kib": 87080
+  }
+]

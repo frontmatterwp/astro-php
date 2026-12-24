@@ -40,3 +40,26 @@ The existing fixture, numeric, security, licensing, determinism and extended dif
 Remaining limitations: large source files can still consume substantial cooperative work, cold paths may load new code, and PHP allocator failures cannot be universally caught. Use the parser in editing/build/save flows with AST caching, rather than routinely parsing during frontend rendering. No claim of formal resource safety or exhaustive coverage.
 
 The branch is private; no publication, upstream PR, new release tag or package registry entry.
+
+## Hosted validation of the retained runtime (aa79fbaa)
+
+[Parser validation](https://github.com/0penWP/astro-php/actions/runs/51566307856): seven of seven jobs successful, including deterministic regeneration and the pinned license inventory, 3,006 numeric and five indirect-call assertions, all four PHP versions at 64 MiB, Composer smoke, security/static checks, and the 128/256 MiB WordPress/FPM workload. Mutation coverage remains a partial signal (153 killed, 88 escaped, 63% covered-code MSI). No PHP version or host runtime dependency was added.
+
+[Paired performance/differential run](https://github.com/0penWP/astro-php/actions/runs/51566307876), PHP 8.4 on one runner, OPcache disabled:
+
+| Case | rc1 | Candidate |
+|---|---:|---:|
+| Small cold | 251.32 ms | 55.78 ms |
+| Small warm | 5.06 ms | 1.32 ms |
+| Large cold | 410.57 ms | 167.70 ms |
+| Large warm | 161.28 ms | 111.40 ms |
+| Small peak allocation | 52 MiB | 12 MiB |
+| Large peak allocation | 52 MiB | 16 MiB |
+
+Exact compiled WASM differential matches 10,000/10,000; native Rust 9,998 exact plus the same two order-only differences. Raw run data in `audit/evidence/performance/`.
+
+Real WordPress/FPM, four workers, OPcache off, 20 requests per case and five warm parses each: at both 128 and 256 MiB, all 40 WordPress requests and all 40 standalone requests succeeded. Within the 128 MiB WordPress runs the maximum allocation was 58.5 MiB, versus 92.5 MiB in the earlier rc1 run; rc1 previously rejected 19/40 requests at 128 MiB. Concurrent FPM timings from different runner invocations are not directly comparable. A same-runner FPM comparison is configured.
+
+Optional OPcache: candidate large warm 100.83 ms (8 MiB PHP allocation plus ~14.5 MiB occupied OPcache memory), versus 111.40 ms without it. Tracing JIT warm 89.78 ms but cold 313.71 ms and greater shared/process memory; not a default recommendation. With file cache, large cold 116.19 ms and small cold 14.11 ms (medians of three runs including first population). All results retained identical output hashes.
+
+The first coverage-guided hosted job's success label was misleading: an instrumented autoloader recursively tried to resolve PHP-Fuzzer's own coverage context before initialization, and the pipeline failed to propagate its exit code. Fixed dev-only harness by resolving the context first and enforcing pipefail, non-empty logs and no crash reports. Actual local 100-mutation smoke passed with coverage features increasing. Re-run of the 1,501-mutation gate is required; do not interpret the first green label as evidence.

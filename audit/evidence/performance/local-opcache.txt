@@ -1,0 +1,20 @@
+baseline no opcache
+{"bytes":4374,"cold_ms":660.772823,"warm_ms":123.00354,"peak_allocated":56623104,"peak_used":52907736,"live":49090400,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f"}
+baseline opcache
+{"php":"8.5.2","bytes":4374,"cold_ms":465.853539,"warm_ms":114.840408,"peak_allocated":8388608,"peak_used":5195032,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f","opcache_memory":{"used_memory":41887192,"free_memory":92330536,"wasted_memory":0,"current_wasted_percentage":0},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0}}
+baseline JIT
+{"php":"8.5.2","bytes":4374,"cold_ms":813.416254,"warm_ms":98.490461,"peak_allocated":29360128,"peak_used":24835368,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f","opcache_memory":{"used_memory":73893648,"free_memory":60324080,"wasted_memory":0,"current_wasted_percentage":0},"jit":{"enabled":true,"on":true,"kind":5,"opt_level":4,"opt_flags":6,"buffer_size":67108848,"buffer_free":66421215}}
+baseline warm file cache
+{"php":"8.5.2","bytes":4374,"cold_ms":614.283367,"warm_ms":133.343192,"peak_allocated":56623104,"peak_used":47261120,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f","opcache_memory":null,"jit":null}
+{"php":"8.5.2","bytes":4374,"cold_ms":138.882546,"warm_ms":110.784844,"peak_allocated":52428800,"peak_used":44760344,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f","opcache_memory":null,"jit":null}
+{"php":"8.5.2","bytes":4374,"cold_ms":163.443425,"warm_ms":122.148719,"peak_allocated":52428800,"peak_used":44760344,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f","opcache_memory":null,"jit":null}
+candidate no opcache
+{"bytes":4374,"cold_ms":144.934509,"warm_ms":89.821216,"peak_allocated":16777216,"peak_used":13437240,"live":9619904,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f"}
+candidate opcache
+{"php":"8.5.2","bytes":4374,"cold_ms":152.415264,"warm_ms":81.374508,"peak_allocated":8388608,"peak_used":4619664,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f","opcache_memory":{"used_memory":15284432,"free_memory":118933296,"wasted_memory":0,"current_wasted_percentage":0},"jit":{"enabled":false,"on":false,"kind":0,"opt_level":0,"opt_flags":0,"buffer_size":0,"buffer_free":0}}
+candidate JIT
+{"php":"8.5.2","bytes":4374,"cold_ms":357.283782,"warm_ms":81.566146,"peak_allocated":12582912,"peak_used":8306096,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f","opcache_memory":{"used_memory":28947608,"free_memory":105270120,"wasted_memory":0,"current_wasted_percentage":0},"jit":{"enabled":true,"on":true,"kind":5,"opt_level":4,"opt_flags":6,"buffer_size":67108848,"buffer_free":66438519}}
+candidate warm file cache
+{"php":"8.5.2","bytes":4374,"cold_ms":234.429958,"warm_ms":94.109329,"peak_allocated":18874368,"peak_used":13510768,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f","opcache_memory":null,"jit":null}
+{"php":"8.5.2","bytes":4374,"cold_ms":112.223114,"warm_ms":95.795466,"peak_allocated":16777216,"peak_used":12560768,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f","opcache_memory":null,"jit":null}
+{"php":"8.5.2","bytes":4374,"cold_ms":96.413967,"warm_ms":81.74767,"peak_allocated":16777216,"peak_used":12560768,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f","opcache_memory":null,"jit":null}

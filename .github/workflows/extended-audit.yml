@@ -60,7 +60,13 @@ jobs:
           echo 'COMPOSER_AUTH={}' >> "$GITHUB_ENV"
       - run: composer --working-dir=audit-tools install --no-plugins --no-scripts --prefer-dist --no-interaction
       - run: mkdir -p audit && python3 tests/seed-corpus.py audit/fuzz-corpus
-      - run: php -d memory_limit=2G audit-tools/vendor/bin/php-fuzzer fuzz --max-runs 50000 --timeout 10 tests/fuzz-target.php audit/fuzz-corpus | tee audit/coverage-fuzz.log
+      - shell: bash
+        run: |
+          set -euo pipefail
+          php -d memory_limit=2G audit-tools/vendor/bin/php-fuzzer fuzz --max-runs 50000 --timeout 10 tests/fuzz-target.php audit/fuzz-corpus 2>&1 | tee audit/coverage-fuzz.log
+          test -s audit/coverage-fuzz.log
+          if grep -E '(^|[[:space:]])(CRASH|PARSE ERROR|INSTRUMENTATION BROKEN)' audit/coverage-fuzz.log; then exit 1; fi
+          if compgen -G 'crash-*.txt' >/dev/null; then exit 1; fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

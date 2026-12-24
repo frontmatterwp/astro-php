@@ -1,1 +1,1 @@
-{"version":"8.2.30","wrapper_load_ms":0.337492,"wrapper_memory":451176,"first_parse_ms":60.550661,"median_warm_ms":3.094844,"p95_warm_ms":11.168924,"p99_warm_ms":27.846722,"rss_kib":76808,"opcache_memory":null,"peak_used":50731792,"peak_allocated":56954880,"cases":529}
+{"version":"8.2.30","wrapper_load_ms":0.338023,"wrapper_memory":450528,"first_parse_ms":56.889468,"median_warm_ms":3.341259,"p95_warm_ms":9.789179,"p99_warm_ms":26.583625,"rss_kib":76880,"opcache_memory":null,"peak_used":50725280,"peak_allocated":56954880,"cases":529}

@@ -1,7 +1,11 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../src/Parser.php';
-// Load ahead of timed invocations so instrumentation cost does not count as a parse.
+// Resolve the coverage runtime before the instrumented parser autoloader is
+// registered; otherwise coverage of the autoloader itself causes recursion.
+if (!class_exists(\PhpFuzzer\FuzzingContext::class))
+    throw new \RuntimeException('PHP-Fuzzer coverage runtime unavailable');
+// Load the entry ahead of timed invocations; function classes remain lazy.
 require_once __DIR__.'/../generated/generated.php';
 $parser=new \AstroPHP\Parser();
 /** @var \PhpFuzzer\Config $config */
