@@ -33,12 +33,17 @@ for f in tools/wasm2php.php tools/wasm2php-runtime.php.inc; do
 done
 git -C "$BUILD/shaper" apply --check "$ROOT/patches/wasm2php.patch"
 git -C "$BUILD/shaper" apply "$ROOT/patches/wasm2php.patch"
+rm -f "$BUILD/shaper/tools/wasm2php-lazy.py"
+for patch in wasm2php-lazy.patch; do
+    git -C "$BUILD/shaper" apply --check "$ROOT/patches/$patch"
+    git -C "$BUILD/shaper" apply "$ROOT/patches/$patch"
+done
 rustup toolchain install "$RUST" --profile minimal
 rustup target add wasm32-unknown-unknown --toolchain "$RUST"
 export CARGO_NET_GIT_FETCH_WITH_CLI=true
 export CARGO_TARGET_DIR="$BUILD/target"
-# Size-oriented Rust compilation, with the WASM memory limited to 64 pages (4 MiB).
-export CARGO_PROFILE_RELEASE_OPT_LEVEL=z CARGO_PROFILE_RELEASE_LTO=thin
+# Speed/size balanced Rust compilation, with the WASM memory limited to 64 pages (4 MiB).
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=1 CARGO_PROFILE_RELEASE_LTO=fat
 export CARGO_ENCODED_RUSTFLAGS="$(printf '%s\037%s\037%s\037%s\037%s\037%s\037%s\037%s' '-C' 'target-cpu=mvp' '-C' 'target-feature=+bulk-memory,+sign-ext' '-C' 'link-arg=--max-memory=4194304' "--remap-path-prefix=$ROOT=/astro-php" "--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo")"
 cargo +"$RUST" build --locked --manifest-path "$ROOT/wrapper/Cargo.toml" --lib --release --target wasm32-unknown-unknown
 RAW="$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/astro_parser_poc.wasm"
@@ -59,9 +64,9 @@ tar -xzf "$TARBALL" -C "$BUILD/binaryen" --strip-components=1
 unset W2P_INLINE W2P_INLINE_CALLS W2P_INLINE_MAX W2P_INLINE_DEPTH
 "$PHP_BIN" -d memory_limit=1G "$BUILD/shaper/tools/wasm2php.php" "$BUILD/astro_parser_poc.wasm" "$BUILD/generated.php" "AstroPHP\\Internal\\Generated" --checked
 grep -F 'if ($old + $n > 64)' "$BUILD/generated.php" >/dev/null
-# Deterministic build-only splitting; function bodies are unchanged.
+# Deterministic build-only lazy class emission; WASM bodies and guards remain intact.
 mkdir -p "$ROOT/generated"
-find "$ROOT/generated" -maxdepth 1 -type f -name 'chunk_*.php' -delete
-python3 "$ROOT/split.py" "$BUILD/generated.php" "$ROOT/generated" 65536
+find "$ROOT/generated" -maxdepth 1 -type f \( -name 'chunk_*.php' -o -name 'C[0-9]*.php' \) -delete
+python3 "$ROOT/split.py" "$BUILD/generated.php" "$ROOT/generated" "$BUILD/shaper/tools/wasm2php-lazy.py"
 cp "$BUILD/astro_parser_poc.wasm" "$ROOT/astro_parser_poc.wasm"
 "$PHP_BIN" -n -d memory_limit=64M "$ROOT/bounds.php"

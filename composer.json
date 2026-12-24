@@ -55,7 +55,8 @@
       "/infection.json5",
       "/vendor",
       "/dist",
-      "/composer.lock"
+      "/composer.lock",
+      "/experiments"
     ]
   },
   "config": {

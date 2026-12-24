@@ -1,0 +1,40 @@
+1 baseline small
+{"bytes":21,"cold_ms":378.441996,"warm_ms":3.313308,"peak_allocated":54525952,"peak_used":51339584,"live":48820680,"result_sha256":"1edcf7df6481f92a79859812bb9a1835ff480118e33437d0cca0cf538e1a26f5"}
+1 baseline large
+{"bytes":4374,"cold_ms":453.604364,"warm_ms":130.189526,"peak_allocated":54525952,"peak_used":52833728,"live":49016392,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f"}
+1 candidate small
+{"bytes":21,"cold_ms":50.29619,"warm_ms":1.961336,"peak_allocated":12582912,"peak_used":11160984,"live":8625808,"result_sha256":"1edcf7df6481f92a79859812bb9a1835ff480118e33437d0cca0cf538e1a26f5"}
+1 candidate large
+{"bytes":4374,"cold_ms":150.488085,"warm_ms":97.322346,"peak_allocated":16777216,"peak_used":13363232,"live":9545896,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f"}
+2 baseline small
+{"bytes":21,"cold_ms":272.277724,"warm_ms":6.051662,"peak_allocated":54525952,"peak_used":51339584,"live":48820680,"result_sha256":"1edcf7df6481f92a79859812bb9a1835ff480118e33437d0cca0cf538e1a26f5"}
+2 baseline large
+{"bytes":4374,"cold_ms":450.403802,"warm_ms":145.349449,"peak_allocated":54525952,"peak_used":52833728,"live":49016392,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f"}
+2 candidate small
+{"bytes":21,"cold_ms":59.817634,"warm_ms":2.054795,"peak_allocated":12582912,"peak_used":11160984,"live":8625808,"result_sha256":"1edcf7df6481f92a79859812bb9a1835ff480118e33437d0cca0cf538e1a26f5"}
+2 candidate large
+{"bytes":4374,"cold_ms":147.077886,"warm_ms":100.13118,"peak_allocated":16777216,"peak_used":13363232,"live":9545896,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f"}
+3 baseline small
+{"bytes":21,"cold_ms":316.051813,"warm_ms":4.330228,"peak_allocated":54525952,"peak_used":51339584,"live":48820680,"result_sha256":"1edcf7df6481f92a79859812bb9a1835ff480118e33437d0cca0cf538e1a26f5"}
+3 baseline large
+{"bytes":4374,"cold_ms":503.18226,"warm_ms":139.722529,"peak_allocated":54525952,"peak_used":52833728,"live":49016392,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f"}
+3 candidate small
+{"bytes":21,"cold_ms":63.026861,"warm_ms":1.813918,"peak_allocated":12582912,"peak_used":11160984,"live":8625808,"result_sha256":"1edcf7df6481f92a79859812bb9a1835ff480118e33437d0cca0cf538e1a26f5"}
+3 candidate large
+{"bytes":4374,"cold_ms":150.068704,"warm_ms":97.777462,"peak_allocated":16777216,"peak_used":13363232,"live":9545896,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f"}
+4 baseline small
+{"bytes":21,"cold_ms":258.030251,"warm_ms":5.019246,"peak_allocated":54525952,"peak_used":51339584,"live":48820680,"result_sha256":"1edcf7df6481f92a79859812bb9a1835ff480118e33437d0cca0cf538e1a26f5"}
+4 baseline large
+{"bytes":4374,"cold_ms":575.180963,"warm_ms":130.830379,"peak_allocated":54525952,"peak_used":52833728,"live":49016392,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f"}
+4 candidate small
+{"bytes":21,"cold_ms":52.797122,"warm_ms":1.715251,"peak_allocated":12582912,"peak_used":11160984,"live":8625808,"result_sha256":"1edcf7df6481f92a79859812bb9a1835ff480118e33437d0cca0cf538e1a26f5"}
+4 candidate large
+{"bytes":4374,"cold_ms":271.424,"warm_ms":95.537615,"peak_allocated":16777216,"peak_used":13363232,"live":9545896,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f"}
+5 baseline small
+{"bytes":21,"cold_ms":241.440647,"warm_ms":4.633832,"peak_allocated":54525952,"peak_used":51339584,"live":48820680,"result_sha256":"1edcf7df6481f92a79859812bb9a1835ff480118e33437d0cca0cf538e1a26f5"}
+5 baseline large
+{"bytes":4374,"cold_ms":519.459907,"warm_ms":130.505656,"peak_allocated":54525952,"peak_used":52833728,"live":49016392,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f"}
+5 candidate small
+{"bytes":21,"cold_ms":69.459101,"warm_ms":2.069218,"peak_allocated":12582912,"peak_used":11160984,"live":8625808,"result_sha256":"1edcf7df6481f92a79859812bb9a1835ff480118e33437d0cca0cf538e1a26f5"}
+5 candidate large
+{"bytes":4374,"cold_ms":197.368801,"warm_ms":84.961459,"peak_allocated":16777216,"peak_used":13363232,"live":9545896,"result_sha256":"e01eaa36224ddcce4f1855e03ae96116124704d31146e4aa7d5462573535860f"}

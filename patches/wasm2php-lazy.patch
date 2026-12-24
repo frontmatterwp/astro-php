@@ -1,0 +1,71 @@
+diff --git a/tools/wasm2php-lazy.py b/tools/wasm2php-lazy.py
+new file mode 100644
+index 0000000..41048db
+--- /dev/null
++++ b/tools/wasm2php-lazy.py
+@@ -0,0 +1,65 @@
++"""Build-only emitter for wasm2php's f<index> function bodies.
++
++Static class methods allow PHP's native class autoloader to compile only invoked
++functions. There is no runtime code generation, interpreter, or package loader.
++The optional callbacks let hosts reserve memory before a file is compiled and
++check resources again afterwards. All WASM function bodies and safety checks
++are preserved; only call targets and declaration syntax change.
++"""
++import re
++from pathlib import Path
++
++def emit_lazy(output: Path, namespace: str, prefix: str, functions: list[str],
++              init: str, before_load: str = '', after_load: str = '') -> None:
++    definitions = {}
++    for body in functions:
++        match = re.match(r'function (f(\d+))\(', body)
++        if not match or match[1] in definitions:
++            raise ValueError('Unexpected or duplicate wasm2php declaration')
++        definitions[match[1]] = 'C' + match[2]
++
++    def target(name: str) -> str:
++        if name not in definitions:
++            raise ValueError('Unknown wasm2php function: ' + name)
++        return definitions[name] + '::' + name
++
++    def calls(text: str) -> str:
++        return re.sub(r'\b(f\d+)\(', lambda m: target(m[1]) + '(', text)
++
++    for body in functions:
++        head, rest = body.split('{', 1)
++        name = re.match(r'function (f\d+)\(', head)[1]
++        cls = definitions[name]
++        # Leave the method declaration itself unchanged apart from declaring it static.
++        (output / (cls + '.php')).write_text(
++            f'<?php\nnamespace {namespace};\nfinal class {cls} {{\n'
++            + 'public static ' + head + '{' + calls(rest) + '\n}\n')
++
++    # The generator represents table entries as namespace-relative callable strings.
++    init = re.sub(r"(\\\\)(f\d+)'", lambda m: m[1] + target(m[2]) + "'", calls(init))
++    (output / 'init.php').write_text(f'<?php\nnamespace {namespace};\n' + init)
++    pre = ("    $bytes = filesize($file);\n"
++        "    if ($bytes === false) throw new \\RuntimeException('Cannot stat generated code');\n"
++        f"    {before_load}($bytes);\n") if before_load else ''
++    post = f'    {after_load}();\n' if after_load else ''
++    init_loader = "require_once __DIR__ . '/init.php';\n"
++    if before_load:
++        # Throwing during the entry file's top-level execution would poison
++        # require_once recovery. Defer guarded init compilation to a callable.
++        init_loader = ("function __wasm_load_init(): void {\n"
++            "    if (function_exists(__NAMESPACE__ . '\\\\__init')) return;\n"
++            "    $bytes = filesize(__DIR__ . '/init.php');\n"
++            "    if ($bytes === false) throw new \\RuntimeException('Cannot stat generated init');\n"
++            f"    {before_load}($bytes);\n"
++            "    require_once __DIR__ . '/init.php';\n"
++            + (f"    {after_load}();\n" if after_load else '') + "}\n")
++    loader = """
++spl_autoload_register(static function (string $class): void {
++    $prefix = __NAMESPACE__ . '\\\\';
++    if (!str_starts_with($class, $prefix)) return;
++    $name = substr($class, strlen($prefix));
++    if (!preg_match('/^C[0-9]+$/D', $name)) return;
++    $file = __DIR__ . '/' . $name . '.php';
++    if (!is_file($file)) return;
++""" + pre + '    require $file;\n' + post + '}, true, true);\n'
++    (output / 'generated.php').write_text(prefix + init_loader + loader)

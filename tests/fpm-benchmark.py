@@ -19,7 +19,7 @@ for wp in (False,True):
   ok=[x for x in rows if x.get('resource_rejection') is None]
   rejected=[x for x in rows if x.get('resource_rejection') is not None]
   if not wp and rejected:raise RuntimeError('Standalone FPM parse rejected: '+str(rejected[0]))
-  if limit=='256M' and rejected:raise RuntimeError('WordPress at 256 MiB rejected: '+str(rejected[0]))
+  if rejected:raise RuntimeError('WordPress at '+limit+' rejected: '+str(rejected[0]))
   results.append({'memory_limit':limit,'wp':wp,'large':large,'requests':len(rows),'successful':len(ok),'resource_rejections':len(rejected),'rejection_reasons':sorted(set(x['resource_rejection'] for x in rejected)), 'pre_parser_allocated':max(x['pre_parser_allocated'] for x in rows),'worker_pids':len(set(x['pid'] for x in rows)),'first_ms':stats([x['first_ms'] for x in ok]),'warm_ms':stats([m for x in ok for m in x['warm_ms']]),'peak_allocated':max(x['peak_allocated'] for x in rows),'peak_used':max(x['peak_used'] for x in rows),'rss_kib':max(x['rss_kib'] for x in rows)})
   print(results[-1],flush=True)
 pathlib.Path(out).write_text(json.dumps(results,indent=2)+'\n')

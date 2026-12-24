@@ -1,0 +1,12 @@
+{
+  "seed": 620,
+  "generated": 10000,
+  "matches": 10000,
+  "mismatches": 0,
+  "order_only": 0,
+  "php_rejections": 0,
+  "reference_rejections": 0,
+  "process_failures": 0,
+  "regressions": [],
+  "seconds": 55.946
+}

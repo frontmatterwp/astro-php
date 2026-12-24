@@ -18,7 +18,7 @@ final class Budget
     {
         if (self::$limits !== null) throw new ResourceLimitException('Reentrant parsing is unsupported');
         self::$memoryLimit = ini_parse_quantity((string)ini_get('memory_limit'));
-        self::headroom($cold ? 60 * 1048576 : 6 * 1048576);
+        self::headroom($cold ? 12 * 1048576 : 6 * 1048576);
         $timeBudget = $limits->milliseconds * 1000000;
         $hostSeconds = (int)ini_get('max_execution_time');
         if ($hostSeconds > 0 && isset($_SERVER['REQUEST_TIME_FLOAT'])) {
@@ -56,6 +56,16 @@ final class Budget
     {
         if (hrtime(true) > self::$deadline) throw new ResourceLimitException('AstroPHP time limit reached');
         self::headroom(6 * 1048576);
+    }
+
+    public static function beforeCodeLoad(int $bytes): void
+    {
+        self::limits();
+        if ($bytes < 0 || $bytes > 1048576)
+            throw new ResourceLimitException('Generated parser file exceeds code-load budget');
+        self::checkpoint();
+        // Reserve extra compiler working space, before compiling each file.
+        self::headroom(6 * 1048576 + max(2097152, $bytes * 32));
     }
 
     public static function checkGrowth(int $bytes): void

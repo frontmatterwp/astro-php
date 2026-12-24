@@ -23,6 +23,7 @@ final class Parser
         $completed = false;
         try {
             require_once dirname(__DIR__).'/generated/generated.php';
+            Generated\__wasm_load_init();
             Budget::checkpoint();
             Generated\__init();
             $p = Generated\allocate_input($length);

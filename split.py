@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Deterministically split generated functions and insert cooperative WASM budgets."""
-import re, sys
+import importlib.util, re, sys
 from pathlib import Path
-source,output,chunk_bytes=Path(sys.argv[1]),Path(sys.argv[2]),int(sys.argv[3])
+source,output,emitter=map(Path,sys.argv[1:])
+spec=importlib.util.spec_from_file_location("wasm2php_lazy", emitter)
+module=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
 s=source.read_text()
 # Keep generated state distinct from other wasm2php users.
 s=re.sub(r'\$__hb([A-Za-z0-9_]*)',lambda m:'$__astroPHP_'+m[1],s)
@@ -27,7 +30,7 @@ prefix=prefix.replace('if ($d + $n > strlen($M) - 8 || $s + $n > strlen($M) - 8)
 prefix=prefix.replace('if ($d + $n > strlen($M) - 8)', 'if ($d < 0 || $n < 0 || $d + $n > strlen($M) - 8)')
 output.mkdir(parents=True,exist_ok=True)
 sections=[s[a.start():b.start()] for a,b in zip(matches,matches[1:])]+[s[matches[-1].start():tail]]
-chunks=[];buf=''
+guarded=[]
 for part in sections:
  first=part.index('{')+1;last=part.rfind('}')
  assert part[last+1:].strip()==''
@@ -35,19 +38,12 @@ for part in sections:
  part=part[:first]+'\n'+budget+'::enter();\ntry {'+part[first:last]+'} finally { '+budget+'::leave(); }\n'+part[last:]
  part=part.replace('while (true) {','while (true) {\n'+budget+'::tick();')
  part=re.sub(r'if \((\$t\d+) \+ (\d+) > \$__astroPHP_N\) __oob',r'if (\1 < 0 || \1 + \2 > $__astroPHP_N) __oob',part)
- if buf and len(buf.encode())+len(part.encode())>chunk_bytes:chunks.append(buf);buf=''
- buf+=part
-if buf:chunks.append(buf)
-files=[]
-for i,chunk in enumerate(chunks):
- name=f'chunk_{i:04}.php';files.append(name)
- (output/name).write_text(f'<?php\nnamespace {ns};\n'+chunk)
+ guarded.append(part)
 init=s[tail:]
 alloc=re.search(r"'alloc' => (\d+)",init)
 parse=re.search(r"'parse_json' => (\d+)",init)
 assert alloc and parse
 init+=f'\nfunction allocate_input(int $length): int {{ return f{alloc[1]}($length); }}\n'
 init+=f'function parse_input(int $ptr, int $length): int {{ return f{parse[1]}($ptr, $length); }}\n'
-(output/'init.php').write_text(f'<?php\nnamespace {ns};\n'+init)
-(output/'generated.php').write_text(prefix+''.join(f"require_once __DIR__ . '/{n}';\n" for n in files)+"require_once __DIR__ . '/init.php';\n")
-print(len(chunks),'chunks, max bytes',max(len(x.encode()) for x in chunks))
+module.emit_lazy(output,ns,prefix,guarded,init,budget+'::beforeCodeLoad',budget+'::checkpoint')
+print(len(guarded),'lazily loaded functions')

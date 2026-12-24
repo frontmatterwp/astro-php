@@ -6,6 +6,7 @@ version=$("$php_bin" -n -r 'echo PHP_VERSION;')
 "$php_bin" -n -d memory_limit=64M bounds.php
 "$php_bin" -n -d memory_limit=64M pressure.php
 "$php_bin" -n -d memory_limit=64M tests/resource-security.php
+"$php_bin" -n -d memory_limit=64M tests/lazy-security.php
 "$php_bin" -n -d memory_limit=64M benchmark.php < fixtures.jsonl > "php-$version.jsonl" 2> "matrix-$version.json"
 node compare.cjs "$version"
 python3 - "$version" <<'PY'

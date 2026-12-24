@@ -105,6 +105,34 @@ final class BudgetTest extends TestCase
         } finally {ini_set('memory_limit',$old);}
     }
 
+    public function testCodeLoadBudgetChecksSizeAndState(): void
+    {
+        try { Budget::beforeCodeLoad(1); self::fail('Expected inactive budget'); }
+        catch (LogicException $e) { self::assertNotEmpty($e->getMessage()); }
+        Budget::begin(new ParseLimits(steps:1), false);
+        Budget::beforeCodeLoad(1);
+        Budget::tick();
+        foreach ([-1,1048577] as $bytes) {
+            try { Budget::beforeCodeLoad($bytes); self::fail('Expected invalid code size'); }
+            catch (ResourceLimitException $e) { self::assertStringContainsString('code-load budget', $e->getMessage()); }
+        }
+        $this->expectException(ResourceLimitException::class);
+        $this->expectExceptionMessage('execution budget');
+        Budget::tick();
+    }
+
+    public function testCodeLoadReservesCompilerHeadroom(): void
+    {
+        $old=(string)ini_get('memory_limit');
+        try {
+            ini_set('memory_limit',(string)(memory_get_usage(true)+7*1048576));
+            Budget::begin(new ParseLimits(),false);
+            $this->expectException(ResourceLimitException::class);
+            $this->expectExceptionMessage('memory headroom');
+            Budget::beforeCodeLoad(1);
+        } finally { ini_set('memory_limit',$old); }
+    }
+
     #[DataProvider('invalidLimits')]
     public function testEveryHardBoundaryRejects(array $args): void
     {

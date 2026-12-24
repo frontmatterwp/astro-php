@@ -1,13 +1,68 @@
-name: Performance characterization
+name: Performance comparison
 on:
   push:
     branches: ['perf/wasm2php']
-    paths: ['.github/workflows/performance.yml', 'experiments/**']
+    paths: ['.github/workflows/performance.yml', 'experiments/**', 'generated/**']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  profile:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e887a46c1fe5b14abf4ff3c30339f9f66c046d9c
+          path: rc1
+      - uses: shivammathur/setup-php@db91e1a0e48e84637d325a7ee4d2677e146ceec4
+        with:
+          php-version: '8.4'
+          extensions: opcache
+          coverage: none
+      - name: Paired runtime measurements
+        run: |
+          mkdir -p perf-results
+          for run in 1 2 3 4 5; do
+            for variant in rc1 .; do
+              for case in small large; do
+                printf '%s %s %s ' "$run" "$variant" "$case" >> perf-results/no-opcache.jsonl
+                php -n -d memory_limit=64M experiments/bench.php "$variant" "$case" 15 >> perf-results/no-opcache.jsonl
+              done
+            done
+          done
+          for mode in opcache jit file-cache; do
+            for variant in rc1 .; do
+              for case in small large; do
+                args=(-d memory_limit=64M -d opcache.enable_cli=1 -d opcache.max_accelerated_files=10000)
+                case "$mode" in
+                  opcache) args+=(-d opcache.jit=disable);;
+                  jit) args+=(-d opcache.jit=tracing -d opcache.jit_buffer_size=64M);;
+                  file-cache)
+                    cache="$RUNNER_TEMP/astrophp-cache-${variant//./candidate}"
+                    mkdir -p "$cache"
+                    args+=(-d opcache.jit=disable -d "opcache.file_cache=$cache" -d opcache.file_cache_only=1 -d opcache.file_update_protection=0);;
+                esac
+                for run in 1 2 3; do
+                  printf '%s %s %s %s ' "$mode" "$run" "$variant" "$case" >> perf-results/optional-opcache.jsonl
+                  if php "${args[@]}" experiments/bench.php "$variant" "$case" 15 >> perf-results/optional-opcache.jsonl; then :; else echo '{"error":"optional configuration failed"}' >> perf-results/optional-opcache.jsonl; fi
+                done
+              done
+            done
+          done
+      - name: Recheck differential proof
+        run: |
+          npm install --prefix tooling/reference --no-save --ignore-scripts @astrojs/compiler-binding@0.6.0
+          node tests/regression-order.cjs
+          python3 tests/differential.py --count 10000 --seed 620 --php "$(command -v php)" --native tests/wasm-reference.cjs --output perf-results/wasm-fuzz.json --chunk 500
+          python3 tests/differential.py --count 10000 --seed 620 --php "$(command -v php)" --native tests/native-reference.cjs --output perf-results/native-fuzz.json --chunk 500 --allow-order-only
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: performance-comparison
+          path: perf-results/
+  coverage-guided:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -15,20 +70,21 @@ jobs:
       - uses: shivammathur/setup-php@db91e1a0e48e84637d325a7ee4d2677e146ceec4
         with:
           php-version: '8.4'
-          coverage: xdebug
-      - name: Archive checked-in source for local analysis
+          tools: composer:2.9.3
+          coverage: none
+      - name: Coverage-guided regression
+        env:
+          COMPOSER_HOME: ${{ runner.temp }}/astrophp-perf-composer
+          COMPOSER_AUTH: '{}'
         run: |
-          mkdir -p perf-results
-          git archive --format=tar.gz --output=perf-results/checkout.tar.gz HEAD
-      - name: Baseline benchmark and profile
-        run: |
-          php -n -d memory_limit=64M benchmark.php < fixtures.jsonl > /dev/null 2> perf-results/fixture-benchmark.json
-          php -n -d memory_limit=64M experiments/profile.php > perf-results/cold-warm.json
-          XDEBUG_MODE=profile php -d xdebug.start_with_request=yes -d xdebug.output_dir=perf-results -d xdebug.profiler_output_name=cachegrind.out.baseline -d memory_limit=256M experiments/profile.php --short > /dev/null
-          python3 experiments/profile-summary.py perf-results/cachegrind.out.baseline > perf-results/profile-summary.txt
-          cat perf-results/profile-summary.txt
+          composer --working-dir=audit-tools install --no-plugins --no-scripts --prefer-dist --no-interaction
+          mkdir -p audit
+          python3 tests/seed-corpus.py audit/fuzz-corpus
+          php -d memory_limit=2G audit-tools/vendor/bin/php-fuzzer fuzz --max-runs 1501 --timeout 10 tests/fuzz-target.php audit/fuzz-corpus | tee audit/performance-coverage-fuzz.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: baseline-profile-source
-          path: perf-results/
+          name: performance-coverage-fuzz
+          path: |
+            audit/performance-coverage-fuzz.log
+            crash-*.txt

@@ -1,0 +1,41 @@
+<?php
+namespace AstroPHP\Internal\Generated;
+final class C122 {
+public static function f122($l0, $l1) {
+\AstroPHP\Internal\Budget::enter();
+try {
+global $__astroPHP_M, $__astroPHP_N;
+global $__astroPHP_G0;
+$l2 = 0;
+$l2 = ($__astroPHP_G0 - 16) & 0xFFFFFFFF;
+$__astroPHP_G0 = $l2;
+$t0 = $l0; $t1 = 5; if ($t0 < 0 || $t0 + 1 > $__astroPHP_N) __oob($t0);
+$__astroPHP_M[$t0] = chr($t1 & 255);
+$t2 = $l1 + 12; if ($t2 < 0 || $t2 + 8 > $__astroPHP_N) __oob($t2);
+$t3 = $l2 + 4; $t4 = unpack('P', $__astroPHP_M, $t2)[1]; if ($t3 < 0 || $t3 + 8 > $__astroPHP_N) __oob($t3);
+__st64($__astroPHP_M, $t3, $t4);
+$t5 = $l2 + 1; if ($t5 < 0 || $t5 + 8 > $__astroPHP_N) __oob($t5);
+$t6 = $l0 + 1; $t7 = unpack('P', $__astroPHP_M, $t5)[1]; if ($t6 < 0 || $t6 + 8 > $__astroPHP_N) __oob($t6);
+__st64($__astroPHP_M, $t6, $t7);
+$t8 = $l1 + 20; if ($t8 < 0 || $t8 + 4 > $__astroPHP_N) __oob($t8);
+$t9 = $l2 + 12; $t10 = unpack('V', $__astroPHP_M, $t8)[1]; if ($t9 < 0 || $t9 + 4 > $__astroPHP_N) __oob($t9);
+$__astroPHP_M[$t9] = chr($t10 & 255); $__astroPHP_M[$t9 + 1] = chr(($t10 >> 8) & 255); $__astroPHP_M[$t9 + 2] = chr(($t10 >> 16) & 255); $__astroPHP_M[$t9 + 3] = chr(($t10 >> 24) & 255);
+$t11 = $l2 + 8; if ($t11 < 0 || $t11 + 8 > $__astroPHP_N) __oob($t11);
+$t12 = $l0 + 8; $t13 = unpack('P', $__astroPHP_M, $t11)[1]; if ($t12 < 0 || $t12 + 8 > $__astroPHP_N) __oob($t12);
+__st64($__astroPHP_M, $t12, $t13);
+do {
+$t14 = $l1; if ($t14 < 0 || $t14 + 4 > $__astroPHP_N) __oob($t14);
+$l0 = unpack('V', $__astroPHP_M, $t14)[1];
+$t15 = ($l0 === 4294967295);
+if ($t15) { break 1; }
+$t16 = ($l0 === 0);
+if ($t16) { break 1; }
+$t17 = $l1 + 4; if ($t17 < 0 || $t17 + 4 > $__astroPHP_N) __oob($t17);
+C84::f84(unpack('V', $__astroPHP_M, $t17)[1], $l0, 1);
+} while (false);
+$__astroPHP_G0 = ($l2 + 16) & 0xFFFFFFFF;
+} finally { \AstroPHP\Internal\Budget::leave(); }
+}
+
+
+}

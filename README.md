@@ -62,3 +62,7 @@ See `AUDIT.md`, `LICENSING.md`, `LICENSE`, `THIRD_PARTY_NOTICES.txt` and `licens
 ## WordPress/FPM note
 
 AstroPHP is intentionally not a WordPress plugin and should not parse on routine frontend page loads. In a four-worker FPM test with WordPress 7.2, a 128 MiB host allowed 21/40 requests and recoverably rejected 19/40 due to insufficient PHP allocator headroom. At 256 MiB all 40/40 WordPress requests succeeded without changing the parser's own resource policy. Cached allocator pages in persistent workers explain why a new request can have less headroom than an isolated CLI benchmark. Applications should catch resource-limit exceptions and consider performing parse work during explicit edits/builds, with measured memory budgets.
+
+## Performance experiment
+
+See [PERFORMANCE.md](PERFORMANCE.md) for the private performance candidate. The earlier WordPress/FPM results above describe rc1, not this branch.
