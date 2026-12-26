@@ -1,25 +1,24 @@
 # AstroPHP
 
-A standalone, PHP-only parser for Astro syntax generated automatically from the official Astro Rust parser. Private release candidate **0.1.0-rc2**; not published on Packagist. No Node.js, WASM runtime, subprocess, FFI, Composer dependency or optional PHP extension is required to parse.
+A standalone, PHP-only parser for Astro syntax generated automatically from the official Astro Rust parser. No Node.js, WASM runtime, subprocess, FFI, Composer dependency or optional PHP extension is required to parse.
 
 ## Requirements
 
 64-bit PHP 8.2–8.5. OPcache is optional. Composer is only needed to install/autoload the package. The parser is intended for authoring/build/save flows, not per-page request rendering; cache ASTs if repeatedly used. This package parses syntax and emits diagnostics. It does not evaluate frontmatter/expressions, execute scripts, compile TypeScript or render Astro components.
 
-## Private installation
+## Installation
 
-In an application that has access to the private GitHub repository, add it as a Composer VCS repository:
+Install the release candidate with Composer:
 
 ```sh
-composer config repositories.astro-php vcs https://github.com/0penWP/astro-php
-composer require openwp/astro-php:dev-main
+composer require frontmatter/astrophp:0.1.0-rc2
 ```
 
-For the private rc2 ZIP, extract it and use a Composer path repository. Set the repository's `options.versions` to `{"openwp/astro-php":"0.1.0-rc2"}` and require `openwp/astro-php:0.1.0-rc2`. No public package registry entry or version tag has been published.
+The package contains generated PHP and its license notices. Installing it requires no Rust, Node.js or build tooling. The version is deliberately pinned here while the library is a release candidate.
 
 ## API
 
-Once installed from the private Composer/VCS package, use:
+Once installed, use:
 
 ```php
 require 'vendor/autoload.php';
@@ -54,15 +53,11 @@ Limits: input at most 512 KiB, WASM heap at most 4 MiB, default output 2 MiB, ca
 
 ## Validation and licensing
 
-See `AUDIT.md`, `LICENSING.md`, `LICENSE`, `THIRD_PARTY_NOTICES.txt` and `licenses/`. The private source repository keeps the pinned upstream sources, deterministic build, patches, fixtures and release gates. The original Astro parser is not manually ported.
+See `AUDIT.md`, `LICENSING.md`, `LICENSE`, `THIRD_PARTY_NOTICES.txt` and `licenses/`. The source repository keeps the pinned upstream sources, deterministic build, patches, fixtures and release gates. The original Astro parser is not manually ported.
 
-- [Private source repository](https://github.com/0penWP/astro-php)
+- [Source repository](https://github.com/frontmatterwp/astro-php)
 - [License inventory](LICENSING.md)
 
 ## WordPress/FPM note
 
-AstroPHP is intentionally not a WordPress plugin and should not parse on routine frontend page loads. In a four-worker FPM test with WordPress 7.2, a 128 MiB host allowed 21/40 requests and recoverably rejected 19/40 due to insufficient PHP allocator headroom. At 256 MiB all 40/40 WordPress requests succeeded without changing the parser's own resource policy. Cached allocator pages in persistent workers explain why a new request can have less headroom than an isolated CLI benchmark. Applications should catch resource-limit exceptions and consider performing parse work during explicit edits/builds, with measured memory budgets.
-
-## rc2 performance
-
-See [PERFORMANCE.md](PERFORMANCE.md) for the verified rc2 runtime. The earlier WordPress/FPM results above describe rc1, not rc2. In the final same-runner FPM comparison the candidate passed 40/40 WordPress requests at 128 MiB (rc1 20/40), with a 58.5 MiB peak rather than 92.5 MiB. See the report for latency, optional OPcache and security evidence.
+AstroPHP is intentionally not a WordPress plugin. In the verified 0.1.0-rc2 four-worker FPM workload, all 40 WordPress requests succeeded at 128 MiB with a 58.5 MiB peak PHP allocation. This is a measured workload, not a universal host-memory guarantee. Cache parsed results and catch resource-limit exceptions. See [PERFORMANCE.md](PERFORMANCE.md) for the benchmark, comparison with rc1 and remaining limitations.

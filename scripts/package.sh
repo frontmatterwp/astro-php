@@ -2,12 +2,12 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 VERSION="${1:-0.1.0-rc2}"
-[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc[0-9]+$ ]] || { echo 'Expected a private release candidate version' >&2; exit 1; }
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc[0-9]+$ ]] || { echo 'Expected a release candidate version' >&2; exit 1; }
 export COMPOSER_ROOT_VERSION="$VERSION"
 archive="astro-php-$VERSION"
 mkdir -p dist
 sha256sum --check --quiet generated.sha256
-composer validate --no-check-publish --strict
+composer validate --strict
 composer archive --format=zip --dir=dist --file="$archive"
 python3 - "dist/$archive.zip" <<'PY'
 import hashlib,sys,zipfile

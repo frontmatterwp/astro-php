@@ -1,8 +1,8 @@
-name: Private release candidate package
+name: Release candidate package
 on:
   push:
     branches: [main]
-    paths: ['scripts/package.sh', '.github/workflows/package-rc.yml']
+    paths: ['composer.json', 'scripts/package.sh', '.github/workflows/package-rc.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
           php-version: '8.4'
           tools: composer:2.9.3
           coverage: none
-      - name: Create private archive
+      - name: Create release archive
         env:
           COMPOSER_HOME: ${{ runner.temp }}/astrophp-package-composer
           COMPOSER_AUTH: '{}'
@@ -59,9 +59,9 @@ jobs:
           {
             "name": "local/astrophp-consumer",
             "type": "project",
-            "require": {"openwp/astro-php": "0.1.0-rc2"},
+            "require": {"frontmatter/astrophp": "0.1.0-rc2"},
             "repositories": [
-              {"type":"path","url":"../unpacked","options":{"symlink":false,"versions":{"openwp/astro-php":"0.1.0-rc2"}}},
+              {"type":"path","url":"../unpacked","options":{"symlink":false,"versions":{"frontmatter/astrophp":"0.1.0-rc2"}}},
               {"packagist.org":false}
             ],
             "config":{"allow-plugins":false}
@@ -69,4 +69,4 @@ jobs:
           JSON
           composer --working-dir=consumer install --no-dev --no-scripts --no-plugins --no-interaction
           php -n -d memory_limit=64M consumer/tests/package-smoke.php
-          composer --working-dir=consumer show openwp/astro-php
+          composer --working-dir=consumer show frontmatter/astrophp

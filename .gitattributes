@@ -34,3 +34,11 @@
 /phpstan.neon export-ignore
 /infection.json5 export-ignore
 /experiments export-ignore
+/tooling export-ignore
+/.build export-ignore
+/.build-* export-ignore
+/native.raw.jsonl export-ignore
+/vendor export-ignore
+/dist export-ignore
+/composer.lock export-ignore
+/.phpunit.cache export-ignore

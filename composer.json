@@ -1,5 +1,5 @@
 {
-  "name": "openwp/astro-php",
+  "name": "frontmatter/astrophp",
   "description": "Standalone Astro syntax parser for PHP, generated from the official Astro Rust parser.",
   "type": "library",
   "license": "MIT",
@@ -61,5 +61,17 @@
   },
   "config": {
     "allow-plugins": false
+  },
+  "homepage": "https://github.com/frontmatterwp/astro-php",
+  "keywords": [
+    "astro",
+    "parser",
+    "ast",
+    "php",
+    "webassembly"
+  ],
+  "support": {
+    "issues": "https://github.com/frontmatterwp/astro-php/issues",
+    "source": "https://github.com/frontmatterwp/astro-php"
   }
 }
