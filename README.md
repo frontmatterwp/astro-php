@@ -61,3 +61,14 @@ See `AUDIT.md`, `LICENSING.md`, `LICENSE`, `THIRD_PARTY_NOTICES.txt` and `licens
 ## WordPress/FPM note
 
 AstroPHP is intentionally not a WordPress plugin. In the verified 0.1.0-rc2 four-worker FPM workload, all 40 WordPress requests succeeded at 128 MiB with a 58.5 MiB peak PHP allocation. This is a measured workload, not a universal host-memory guarantee. Cache parsed results and catch resource-limit exceptions. See [PERFORMANCE.md](PERFORMANCE.md) for the benchmark, comparison with rc1 and remaining limitations.
+
+## Official component compilation (compiler-runtime preview)
+
+`AstroPHP\Compiler::transform($source, $filename)` wraps the exact pinned upstream
+`astro_codegen::transform()` entrypoint and returns its JavaScript, CSS, scripts,
+component metadata and diagnostics. It emits modules for `@astrojs/runtime/compiler-runtime`
+and leaves the existing parser unchanged. This branch is a development preview.
+
+Regenerate with `bash build-compiler.sh`; PHP-only output remains checked and lazy-loaded.
+LightningCSS is included under MPL-2.0; corresponding pinned source and all compiler
+dependency notices are listed in `THIRD_PARTY_COMPILER_NOTICES.txt`.

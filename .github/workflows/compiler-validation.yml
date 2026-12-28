@@ -1,0 +1,38 @@
+name: Official Astro compiler preview
+on:
+  push:
+    branches: [compiler-runtime]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compiler:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - uses: shivammathur/setup-php@db91e1a0e48e84637d325a7ee4d2677e146ceec4
+        with:
+          php-version: '8.4'
+          extensions: mbstring
+          coverage: none
+      - run: bash build-compiler.sh
+      - name: Verify reproducible generated code and native parity
+        run: |
+          actual="$(find generated-compiler -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+          test "$actual" = "$(cat generated-compiler.sha256)"
+          php -n -d memory_limit=128M tests/compiler-parity.php
+      - name: Materialize initial checked compiler files
+        if: github.event_name == 'push' && github.ref == 'refs/heads/compiler-runtime' && contains(github.event.head_commit.message, '[bootstrap-compiler]')
+        run: |
+          test -z "$(git ls-files generated-compiler)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add generated-compiler
+          git commit -m 'Materialize verified official Astro compiler'
+          git push origin HEAD:compiler-runtime

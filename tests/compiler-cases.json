@@ -1,0 +1,146 @@
+[
+  {
+    "filename": "index.astro",
+    "source": "---\nconst {name} = Astro.props;\n---\n<h1>Hello {name}</h1>",
+    "expected": {
+      "code": "import { render as $$render, createAstro as $$createAstro, createComponent as $$createComponent, maybeRenderHead as $$maybeRenderHead } from \"@astrojs/runtime/compiler-runtime\";\nconst $$Astro = $$createAstro(\"https://astro.build\");\nconst Astro = $$Astro;\nconst $$Index = $$createComponent(($$result, $$props, $$slots) => {\n\tconst Astro = $$result.createAstro($$props, $$slots);\n\tAstro.self = $$Index;\n\tconst { name } = Astro.props;\n\treturn $$render`${$$maybeRenderHead($$result)}<h1>Hello ${name}</h1>`;\n}, \"index.astro\", undefined);\nexport default $$Index;\n",
+      "css": [],
+      "scope": "hdjwuhlm",
+      "containsHead": false,
+      "propagation": false,
+      "diagnostics": []
+    }
+  },
+  {
+    "filename": "index.astro",
+    "source": "---\nconst {text}=Astro.props;\n---\n<p title={text}>{text}</p>",
+    "expected": {
+      "code": "import { render as $$render, createAstro as $$createAstro, createComponent as $$createComponent, maybeRenderHead as $$maybeRenderHead, addAttribute as $$addAttribute } from \"@astrojs/runtime/compiler-runtime\";\nconst $$Astro = $$createAstro(\"https://astro.build\");\nconst Astro = $$Astro;\nconst $$Index = $$createComponent(($$result, $$props, $$slots) => {\n\tconst Astro = $$result.createAstro($$props, $$slots);\n\tAstro.self = $$Index;\n\tconst { text } = Astro.props;\n\treturn $$render`${$$maybeRenderHead($$result)}<p${$$addAttribute(text, \"title\")}>${text}</p>`;\n}, \"index.astro\", undefined);\nexport default $$Index;\n",
+      "css": [],
+      "scope": "hdjwuhlm",
+      "containsHead": false,
+      "propagation": false,
+      "diagnostics": []
+    }
+  },
+  {
+    "filename": "index.astro",
+    "source": "---\nimport Card from './Card.astro';\nconst {title}=Astro.props;\n---\n<Card title={title}><p>Child {title}</p></Card>",
+    "expected": {
+      "code": "import { render as $$render, createAstro as $$createAstro, createComponent as $$createComponent, renderComponent as $$renderComponent, maybeRenderHead as $$maybeRenderHead } from \"@astrojs/runtime/compiler-runtime\";\nimport Card from \"./Card.astro\";\nconst $$Astro = $$createAstro(\"https://astro.build\");\nconst Astro = $$Astro;\nconst $$Index = $$createComponent(($$result, $$props, $$slots) => {\n\tconst Astro = $$result.createAstro($$props, $$slots);\n\tAstro.self = $$Index;\n\tconst { title } = Astro.props;\n\treturn $$render`${$$renderComponent($$result, \"Card\", Card, { \"title\": title }, { \"default\": () => $$render`${$$maybeRenderHead($$result)}<p>Child ${title}</p>` })}`;\n}, \"index.astro\", undefined);\nexport default $$Index;\n",
+      "css": [],
+      "scope": "hdjwuhlm",
+      "containsHead": false,
+      "propagation": false,
+      "diagnostics": []
+    }
+  },
+  {
+    "filename": "Card.astro",
+    "source": "---\nconst {title='Default'} = Astro.props;\n---\n<section><h2>{title}</h2><slot /></section>",
+    "expected": {
+      "code": "import { render as $$render, createAstro as $$createAstro, createComponent as $$createComponent, maybeRenderHead as $$maybeRenderHead, renderSlot as $$renderSlot } from \"@astrojs/runtime/compiler-runtime\";\nconst $$Astro = $$createAstro(\"https://astro.build\");\nconst Astro = $$Astro;\nconst $$Card = $$createComponent(($$result, $$props, $$slots) => {\n\tconst Astro = $$result.createAstro($$props, $$slots);\n\tAstro.self = $$Card;\n\tconst { title = \"Default\" } = Astro.props;\n\treturn $$render`${$$maybeRenderHead($$result)}<section><h2>${title}</h2>${$$renderSlot($$result, $$slots[\"default\"])}</section>`;\n}, \"Card.astro\", undefined);\nexport default $$Card;\n",
+      "css": [],
+      "scope": "cgycqjut",
+      "containsHead": false,
+      "propagation": false,
+      "diagnostics": []
+    }
+  },
+  {
+    "filename": "index.astro",
+    "source": "---\nimport Layout from './Layout.astro';\n---\n<Layout><h1 slot=\"title\">Hi</h1><p>Body</p><p slot=\"footer\">Foot</p></Layout>",
+    "expected": {
+      "code": "import { render as $$render, createComponent as $$createComponent, renderComponent as $$renderComponent, maybeRenderHead as $$maybeRenderHead } from \"@astrojs/runtime/compiler-runtime\";\nimport Layout from \"./Layout.astro\";\nconst $$Index = $$createComponent(($$result, $$props, $$slots) => {\n\treturn $$render`${$$renderComponent($$result, \"Layout\", Layout, {}, {\n\t\t\"default\": () => $$render`${$$maybeRenderHead($$result)}<p>Body</p>`,\n\t\t\"title\": () => $$render`<h1>Hi</h1>`,\n\t\t\"footer\": () => $$render`<p>Foot</p>`\n\t})}`;\n}, \"index.astro\", undefined);\nexport default $$Index;\n",
+      "css": [],
+      "scope": "hdjwuhlm",
+      "containsHead": false,
+      "propagation": false,
+      "diagnostics": []
+    }
+  },
+  {
+    "filename": "Layout.astro",
+    "source": "<section><header><slot name=\"title\">Fallback</slot></header><main><slot /></main><footer><slot name=\"footer\" /></footer></section>",
+    "expected": {
+      "code": "import { render as $$render, createComponent as $$createComponent, maybeRenderHead as $$maybeRenderHead, renderSlot as $$renderSlot } from \"@astrojs/runtime/compiler-runtime\";\nconst $$Layout = $$createComponent(($$result, $$props, $$slots) => {\n\treturn $$render`${$$maybeRenderHead($$result)}<section><header>${$$renderSlot($$result, $$slots[\"title\"], $$render`Fallback`)}</header><main>${$$renderSlot($$result, $$slots[\"default\"])}</main><footer>${$$renderSlot($$result, $$slots[\"footer\"])}</footer></section>`;\n}, \"Layout.astro\", undefined);\nexport default $$Layout;\n",
+      "css": [],
+      "scope": "wllcqefw",
+      "containsHead": false,
+      "propagation": false,
+      "diagnostics": []
+    }
+  },
+  {
+    "filename": "index.astro",
+    "source": "---\nconst items: number[]=[1,2,3];\nconst {active}=Astro.props;\n---\n<ul>{items.map(n => <li class:list={['item', {active}]}>{n*2}</li>)}</ul>{active && <p>Active</p>}",
+    "expected": {
+      "code": "import { render as $$render, createAstro as $$createAstro, createComponent as $$createComponent, maybeRenderHead as $$maybeRenderHead, addAttribute as $$addAttribute } from \"@astrojs/runtime/compiler-runtime\";\nconst $$Astro = $$createAstro(\"https://astro.build\");\nconst Astro = $$Astro;\nconst $$Index = $$createComponent(($$result, $$props, $$slots) => {\n\tconst Astro = $$result.createAstro($$props, $$slots);\n\tAstro.self = $$Index;\n\tconst items = [\n\t\t1,\n\t\t2,\n\t\t3\n\t];\n\tconst { active } = Astro.props;\n\treturn $$render`${$$maybeRenderHead($$result)}<ul>${items.map((n) => $$render`<li${$$addAttribute([\"item\", { active }], \"class:list\")}>${n * 2}</li>`)}</ul>${active && $$render`<p>Active</p>`}`;\n}, \"index.astro\", undefined);\nexport default $$Index;\n",
+      "css": [],
+      "scope": "hdjwuhlm",
+      "containsHead": false,
+      "propagation": false,
+      "diagnostics": []
+    }
+  },
+  {
+    "filename": "index.astro",
+    "source": "---\nconst text: string = await Promise.resolve('async ✓');\n---\n<p>{text}</p>",
+    "expected": {
+      "code": "import { render as $$render, createComponent as $$createComponent, maybeRenderHead as $$maybeRenderHead } from \"@astrojs/runtime/compiler-runtime\";\nconst $$Index = $$createComponent(async ($$result, $$props, $$slots) => {\n\tconst text = await Promise.resolve(\"async ✓\");\n\treturn $$render`${$$maybeRenderHead($$result)}<p>${text}</p>`;\n}, \"index.astro\", undefined);\nexport default $$Index;\n",
+      "css": [],
+      "scope": "hdjwuhlm",
+      "containsHead": false,
+      "propagation": false,
+      "diagnostics": []
+    }
+  },
+  {
+    "filename": "index.astro",
+    "source": "---\nimport A from './A.astro';\n---\n<A />",
+    "expected": {
+      "code": "import { render as $$render, createComponent as $$createComponent, renderComponent as $$renderComponent } from \"@astrojs/runtime/compiler-runtime\";\nimport A from \"./A.astro\";\nconst $$Index = $$createComponent(($$result, $$props, $$slots) => {\n\treturn $$render`${$$renderComponent($$result, \"A\", A, {})}`;\n}, \"index.astro\", undefined);\nexport default $$Index;\n",
+      "css": [],
+      "scope": "hdjwuhlm",
+      "containsHead": false,
+      "propagation": false,
+      "diagnostics": []
+    }
+  },
+  {
+    "filename": "A.astro",
+    "source": "<div><slot>fallback</slot></div>",
+    "expected": {
+      "code": "import { render as $$render, createComponent as $$createComponent, maybeRenderHead as $$maybeRenderHead, renderSlot as $$renderSlot } from \"@astrojs/runtime/compiler-runtime\";\nconst $$A = $$createComponent(($$result, $$props, $$slots) => {\n\treturn $$render`${$$maybeRenderHead($$result)}<div>${$$renderSlot($$result, $$slots[\"default\"], $$render`fallback`)}</div>`;\n}, \"A.astro\", undefined);\nexport default $$A;\n",
+      "css": [],
+      "scope": "pvbtkfbv",
+      "containsHead": false,
+      "propagation": false,
+      "diagnostics": []
+    }
+  },
+  {
+    "filename": "index.astro",
+    "source": "---\nconst p=Astro.url.pathname;\n---\n<p>{p}</p>",
+    "expected": {
+      "code": "import { render as $$render, createAstro as $$createAstro, createComponent as $$createComponent, maybeRenderHead as $$maybeRenderHead } from \"@astrojs/runtime/compiler-runtime\";\nconst $$Astro = $$createAstro(\"https://astro.build\");\nconst Astro = $$Astro;\nconst $$Index = $$createComponent(($$result, $$props, $$slots) => {\n\tconst Astro = $$result.createAstro($$props, $$slots);\n\tAstro.self = $$Index;\n\tconst p = Astro.url.pathname;\n\treturn $$render`${$$maybeRenderHead($$result)}<p>${p}</p>`;\n}, \"index.astro\", undefined);\nexport default $$Index;\n",
+      "css": [],
+      "scope": "hdjwuhlm",
+      "containsHead": false,
+      "propagation": false,
+      "diagnostics": []
+    }
+  },
+  {
+    "filename": "index.astro",
+    "source": "<!DOCTYPE html><html><head><title>Example</title></head><body><h1>Page</h1></body></html>",
+    "expected": {
+      "code": "import { render as $$render, createComponent as $$createComponent, renderHead as $$renderHead } from \"@astrojs/runtime/compiler-runtime\";\nconst $$Index = $$createComponent(($$result, $$props, $$slots) => {\n\treturn $$render`<html><head><title>Example</title>${$$renderHead($$result)}</head><body><h1>Page</h1></body></html>`;\n}, \"index.astro\", undefined);\nexport default $$Index;\n",
+      "css": [],
+      "scope": "hdjwuhlm",
+      "containsHead": true,
+      "propagation": false,
+      "diagnostics": []
+    }
+  }
+]

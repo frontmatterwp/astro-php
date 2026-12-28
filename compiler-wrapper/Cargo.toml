@@ -1,0 +1,18 @@
+[package]
+name="astro_compiler_php"
+version="0.1.0"
+edition="2024"
+license="MIT"
+[lib]
+crate-type=["cdylib","rlib"]
+[dependencies]
+astro_codegen = { git = "https://github.com/withastro/compiler-rs", rev = "ae89f86d9f97190b2796761ecf2b75aca599cea9" }
+oxc_allocator = { git = "https://github.com/withastro/oxc", rev = "fda989c19c36a48628b480759c49b62e2a59892c" }
+oxc_parser = { git = "https://github.com/withastro/oxc", rev = "fda989c19c36a48628b480759c49b62e2a59892c", features = ["regular_expression","astro"] }
+oxc_span = { git = "https://github.com/withastro/oxc", rev = "fda989c19c36a48628b480759c49b62e2a59892c" }
+serde_json="1"
+[profile.release]
+opt-level="z"
+lto="fat"
+codegen-units=1
+panic="abort"
