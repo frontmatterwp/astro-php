@@ -6,6 +6,8 @@ parameters:
     scanFiles:
         - generated/generated.php
         - generated/init.php
+        - generated-compiler/generated.php
+        - generated-compiler/init.php
     tmpDir: tooling/phpstan-cache
     parallel:
         maximumNumberOfProcesses: 1
