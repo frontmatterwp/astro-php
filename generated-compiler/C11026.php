@@ -1,0 +1,18 @@
+<?php
+namespace AstroPHP\Internal\CompilerGenerated;
+final class C11026 {
+public static function f11026($l0, $l1) {
+\AstroPHP\Internal\CompilerBudget::enter();
+try {
+global $__astroCompiler_G0;
+$l2 = 0;
+$l2 = ($__astroCompiler_G0 - 16) & 0xFFFFFFFF;
+$__astroCompiler_G0 = $l2;
+C11027::f11027($l2, $l1);
+C11028::f11028($l0, $l2);
+$__astroCompiler_G0 = ($l2 + 16) & 0xFFFFFFFF;
+} finally { \AstroPHP\Internal\CompilerBudget::leave(); }
+}
+
+
+}

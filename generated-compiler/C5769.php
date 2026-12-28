@@ -1,0 +1,27 @@
+<?php
+namespace AstroPHP\Internal\CompilerGenerated;
+final class C5769 {
+public static function f5769($l0, $l1, $l2) {
+\AstroPHP\Internal\CompilerBudget::enter();
+try {
+global $__astroCompiler_M, $__astroCompiler_N;
+do {
+$t0 = $l0 + 80; if ($t0 < 0 || $t0 + 4 > $__astroCompiler_N) __oob($t0);
+$l0 = unpack('V', $__astroCompiler_M, $t0)[1];
+$t1 = $l0 + 4; if ($t1 < 0 || $t1 + 4 > $__astroCompiler_N) __oob($t1);
+$t2 = $l0 + 8; if ($t2 < 0 || $t2 + 4 > $__astroCompiler_N) __oob($t2);
+$t3 = C5268::f5268(unpack('V', $__astroCompiler_M, $t1)[1], unpack('V', $__astroCompiler_M, $t2)[1], $l1);
+$t4 = C5262::f5262($t3, $l2);
+$l0 = $t4;
+$t5 = $l0;
+if ($t5) { break 1; }
+$s0 = 0;
+return $s0;
+} while (false);
+$t6 = $l0; if ($t6 < 0 || $t6 + 4 > $__astroCompiler_N) __oob($t6);
+return unpack('V', $__astroCompiler_M, $t6)[1];
+} finally { \AstroPHP\Internal\CompilerBudget::leave(); }
+}
+
+
+}

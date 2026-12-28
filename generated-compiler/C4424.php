@@ -1,0 +1,57 @@
+<?php
+namespace AstroPHP\Internal\CompilerGenerated;
+final class C4424 {
+public static function f4424($l0, $l1) {
+\AstroPHP\Internal\CompilerBudget::enter();
+try {
+global $__astroCompiler_M, $__astroCompiler_N;
+$l2 = 0;
+$l3 = 0;
+$l2 = 0;
+do {
+do {
+$t0 = $l0; if ($t0 < 0 || $t0 + 4 > $__astroCompiler_N) __oob($t0);
+$t1 = ((unpack('V', $__astroCompiler_M, $t0)[1]) !== 1);
+if ($t1) { break 1; }
+do {
+do {
+$t2 = $l1 + 8; if ($t2 < 0 || $t2 + 4 > $__astroCompiler_N) __oob($t2);
+$l3 = unpack('V', $__astroCompiler_M, $t2)[1];
+$t3 = $l3 + 16; if ($t3 < 0 || $t3 + 4 > $__astroCompiler_N) __oob($t3);
+$l2 = unpack('V', $__astroCompiler_M, $t3)[1];
+$t4 = ($l2 < 24);
+if ($t4) { break 1; }
+$l2 = (($l2 + 4294967272) & 0xFFFFFFFF) & 4294967292;
+$t5 = $l3; if ($t5 < 0 || $t5 + 4 > $__astroCompiler_N) __oob($t5);
+$t6 = ($l2 < (unpack('V', $__astroCompiler_M, $t5)[1]));
+if ($t6) { break 1; }
+$t7 = $l3 + 16; $t8 = $l2; if ($t7 < 0 || $t7 + 4 > $__astroCompiler_N) __oob($t7);
+$__astroCompiler_M[$t7] = chr($t8 & 255); $__astroCompiler_M[$t7 + 1] = chr(($t8 >> 8) & 255); $__astroCompiler_M[$t7 + 2] = chr(($t8 >> 16) & 255); $__astroCompiler_M[$t7 + 3] = chr(($t8 >> 24) & 255);
+break 2;
+} while (false);
+$t9 = C7214::f7214($l1, 4, 24);
+$l2 = $t9;
+$t10 = ($l2 === 0);
+if ($t10) { break 3; }
+} while (false);
+$l0 = ($l0 + 4) & 0xFFFFFFFF;
+$t11 = $l0 + 16; if ($t11 < 0 || $t11 + 8 > $__astroCompiler_N) __oob($t11);
+$t12 = $l2 + 16; $t13 = unpack('P', $__astroCompiler_M, $t11)[1]; if ($t12 < 0 || $t12 + 8 > $__astroCompiler_N) __oob($t12);
+__st64($__astroCompiler_M, $t12, $t13);
+$t14 = $l0 + 8; if ($t14 < 0 || $t14 + 8 > $__astroCompiler_N) __oob($t14);
+$t15 = $l2 + 8; $t16 = unpack('P', $__astroCompiler_M, $t14)[1]; if ($t15 < 0 || $t15 + 8 > $__astroCompiler_N) __oob($t15);
+__st64($__astroCompiler_M, $t15, $t16);
+$t17 = $l0; if ($t17 < 0 || $t17 + 8 > $__astroCompiler_N) __oob($t17);
+$t18 = $l2; $t19 = unpack('P', $__astroCompiler_M, $t17)[1]; if ($t18 < 0 || $t18 + 8 > $__astroCompiler_N) __oob($t18);
+__st64($__astroCompiler_M, $t18, $t19);
+} while (false);
+$s0 = $l2;
+return $s0;
+} while (false);
+C7216::f7216();
+throw new \RuntimeException('wasm trap: unreachable');
+} finally { \AstroPHP\Internal\CompilerBudget::leave(); }
+}
+
+
+}

@@ -1,0 +1,32 @@
+<?php
+namespace AstroPHP\Internal\CompilerGenerated;
+final class C11271 {
+public static function f11271($l0) {
+\AstroPHP\Internal\CompilerBudget::enter();
+try {
+global $__astroCompiler_M, $__astroCompiler_N;
+global $__astroCompiler_G0;
+$l1 = 0;
+$l2 = 0;
+$l1 = ($__astroCompiler_G0 - 32) & 0xFFFFFFFF;
+$__astroCompiler_G0 = $l1;
+$t0 = C10783::f10783();
+$l2 = $t0;
+$t1 = $l0; if ($t1 < 0 || $t1 + 4 > $__astroCompiler_N) __oob($t1);
+C955::f955(($l1 + 12) & 0xFFFFFFFF, unpack('V', $__astroCompiler_M, $t1)[1]);
+$t2 = $l1 + 28; if ($t2 < 0 || $t2 + 4 > $__astroCompiler_N) __oob($t2);
+$t3 = $l2 + 16; $t4 = unpack('V', $__astroCompiler_M, $t2)[1]; if ($t3 < 0 || $t3 + 4 > $__astroCompiler_N) __oob($t3);
+$__astroCompiler_M[$t3] = chr($t4 & 255); $__astroCompiler_M[$t3 + 1] = chr(($t4 >> 8) & 255); $__astroCompiler_M[$t3 + 2] = chr(($t4 >> 16) & 255); $__astroCompiler_M[$t3 + 3] = chr(($t4 >> 24) & 255);
+$t5 = $l1 + 20; if ($t5 < 0 || $t5 + 8 > $__astroCompiler_N) __oob($t5);
+$t6 = $l2 + 8; $t7 = unpack('P', $__astroCompiler_M, $t5)[1]; if ($t6 < 0 || $t6 + 8 > $__astroCompiler_N) __oob($t6);
+__st64($__astroCompiler_M, $t6, $t7);
+$t8 = $l1 + 12; if ($t8 < 0 || $t8 + 8 > $__astroCompiler_N) __oob($t8);
+$t9 = $l2; $t10 = unpack('P', $__astroCompiler_M, $t8)[1]; if ($t9 < 0 || $t9 + 8 > $__astroCompiler_N) __oob($t9);
+__st64($__astroCompiler_M, $t9, $t10);
+$__astroCompiler_G0 = ($l1 + 32) & 0xFFFFFFFF;
+return $l2;
+} finally { \AstroPHP\Internal\CompilerBudget::leave(); }
+}
+
+
+}

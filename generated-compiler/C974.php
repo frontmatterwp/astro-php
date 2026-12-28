@@ -1,0 +1,38 @@
+<?php
+namespace AstroPHP\Internal\CompilerGenerated;
+final class C974 {
+public static function f974($l0, $l1, $l2, $l3) {
+\AstroPHP\Internal\CompilerBudget::enter();
+try {
+global $__astroCompiler_M, $__astroCompiler_N;
+do {
+do {
+$t0 = ($l1 === 0);
+if ($t0) { break 1; }
+do {
+do {
+$t1 = ($l3 > $l1);
+if ($t1) { break 1; }
+$t2 = ($l3 !== $l1);
+if ($t2) { break 2; }
+break 3;
+} while (false);
+$t3 = (($l2 + $l1) & 0xFFFFFFFF); if ($t3 < 0 || $t3 + 1 > $__astroCompiler_N) __oob($t3);
+$t4 = (__s32((__s8_32(ord($__astroCompiler_M[$t3])))) > __s32(4294967231));
+if ($t4) { break 2; }
+} while (false);
+$l2 = 0;
+break 2;
+} while (false);
+$l2 = ($l2 + $l1) & 0xFFFFFFFF;
+$l1 = ($l3 - $l1) & 0xFFFFFFFF;
+} while (false);
+$t5 = $l0 + 4; $t6 = $l1; if ($t5 < 0 || $t5 + 4 > $__astroCompiler_N) __oob($t5);
+$__astroCompiler_M[$t5] = chr($t6 & 255); $__astroCompiler_M[$t5 + 1] = chr(($t6 >> 8) & 255); $__astroCompiler_M[$t5 + 2] = chr(($t6 >> 16) & 255); $__astroCompiler_M[$t5 + 3] = chr(($t6 >> 24) & 255);
+$t7 = $l0; $t8 = $l2; if ($t7 < 0 || $t7 + 4 > $__astroCompiler_N) __oob($t7);
+$__astroCompiler_M[$t7] = chr($t8 & 255); $__astroCompiler_M[$t7 + 1] = chr(($t8 >> 8) & 255); $__astroCompiler_M[$t7 + 2] = chr(($t8 >> 16) & 255); $__astroCompiler_M[$t7 + 3] = chr(($t8 >> 24) & 255);
+} finally { \AstroPHP\Internal\CompilerBudget::leave(); }
+}
+
+
+}

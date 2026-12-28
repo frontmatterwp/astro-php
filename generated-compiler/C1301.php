@@ -1,0 +1,31 @@
+<?php
+namespace AstroPHP\Internal\CompilerGenerated;
+final class C1301 {
+public static function f1301($l0, $l1) {
+\AstroPHP\Internal\CompilerBudget::enter();
+try {
+global $__astroCompiler_M, $__astroCompiler_N;
+$l2 = 0;
+do {
+$t0 = $l0 + 4; if ($t0 < 0 || $t0 + 4 > $__astroCompiler_N) __oob($t0);
+$t1 = (unpack('V', $__astroCompiler_M, $t0)[1]); if ($t1 < 0 || $t1 + 4 > $__astroCompiler_N) __oob($t1);
+$t2 = (((((unpack('V', $__astroCompiler_M, $t1)[1]) - (($l1 << (2 & 31)) & 0xFFFFFFFF)) & 0xFFFFFFFF) + 4294967292) & 0xFFFFFFFF); if ($t2 < 0 || $t2 + 4 > $__astroCompiler_N) __oob($t2);
+$l1 = unpack('V', $__astroCompiler_M, $t2)[1];
+$t3 = $l0; if ($t3 < 0 || $t3 + 4 > $__astroCompiler_N) __oob($t3);
+$l0 = unpack('V', $__astroCompiler_M, $t3)[1];
+$t4 = $l0 + 8; if ($t4 < 0 || $t4 + 4 > $__astroCompiler_N) __oob($t4);
+$l2 = unpack('V', $__astroCompiler_M, $t4)[1];
+$t5 = ($l1 < $l2);
+if ($t5) { break 1; }
+C11779::f11779($l1, $l2, 1096160);
+throw new \RuntimeException('wasm trap: unreachable');
+} while (false);
+$t6 = $l0; if ($t6 < 0 || $t6 + 4 > $__astroCompiler_N) __oob($t6);
+$t7 = $l0 + 4; if ($t7 < 0 || $t7 + 4 > $__astroCompiler_N) __oob($t7);
+$t8 = C1205::f1205(unpack('V', $__astroCompiler_M, $t6)[1], ((((unpack('V', $__astroCompiler_M, $t7)[1]) + (__mul32($l1, 52))) & 0xFFFFFFFF) + 4) & 0xFFFFFFFF);
+return $t8;
+} finally { \AstroPHP\Internal\CompilerBudget::leave(); }
+}
+
+
+}
